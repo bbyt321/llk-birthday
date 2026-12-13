@@ -1,0 +1,91 @@
+{
+  "recipient": "Bailey",
+  "sender": "Will",
+  "letter": {
+    "paragraphs": [
+      "生日快樂 17歲了 睇返我哋好似係咪中四先開始friend 應該係四川嗰陣時 一齊凌晨打牌😂? 不知不覺 已經可能 兩年",
+      "講起好似 四川 嗰陣時已經覺得你 對lsy有feel cuz其實係每次 問你 係咪鍾意 你個樣已經同人哋講咗話係 不過喺我哋面前講”唔係呀邊有” 或者可能你真係 從頭到尾 冇諗過你咁鍾意佢🤪 anyway 過去了 放棄是極其難~ 😂",
+      "但係話時話你都幾有實力 差少少成功 🥲 你已經很厲害了🙂 不過冇辦法 一定係因為 依家 全球 暖化搞到天氣 唔夠凍 可以凍到佢個腦凍壞🫠",
+      "後悔嗎",
+      "本來可以做一輩子的朋友",
+      "非要選擇 為咗幾個月",
+      "到頭來🥲",
+      "剩下一堆回憶",
+      "Remember 戀愛是塊巧克力 像你這種狗吃了會死的 Jkjk",
+      "講返我哋兩個 自從四川之後好似 交集少咗啲 但係friend咗 去到運動會之前 很開心 有人 同我”翻牌”😂 畀啲意見我(jlong stuff)",
+      "emm 跟住 呢篇嘢 我都冇咩好講了 隨郵件附上 你最鍾意 表情包",
+      "記得淨係得咁多",
+      "[🥵🫪😭🥴👽👾🤞🏻✊🏻🐋🐳]",
+      "仲有你啲金句",
+      "[ 1. 我都唔想佢病",
+      "2. 只能夠話我唔會特登去聽gin Lee但係我會 特登去聽佢唱",
+      "3. 我冇諗過我咁鍾意佢]",
+      "應該唔咁少我依家凌晨一點鐘諗唔到咁多 聽日禮拜1要返學了",
+      "anyway wish u a happy birthday Dse 多幾粒星and can 放低ba"
+    ],
+    "signOff": "WITH FRIENDSHIP & BEST WISHES,"
+  },
+  "voucher": "之前爭你一餐飯未過期",
+  "photos": [
+    {
+      "filename": "1.How we become friends emmm.jpg",
+      "chapter": "初識變熟",
+      "theme": "bus"
+    },
+    {
+      "filename": "2.photo of century.jpg",
+      "chapter": "戀愛全盛時期",
+      "theme": "track"
+    },
+    {
+      "filename": "3.the last sport days, the last talking stage.jpg",
+      "chapter": "最後一次陸運會",
+      "theme": "medal"
+    },
+    {
+      "filename": "4.The puzzles seems missing some part.....jpg",
+      "chapter": "陪伴低谷",
+      "theme": "fence"
+    },
+    {
+      "filename": "5.Ur Aura and glorious moments.jpg",
+      "chapter": "閃耀時刻",
+      "theme": "track"
+    },
+    {
+      "filename": "6.when you are listening her voice message but not mine TAT.jpg",
+      "chapter": "安埔里夜風聽語音",
+      "theme": "night"
+    }
+  ],
+  "game": {
+    "dseNoteUrl": "https://bbyt123.github.io/DSE-Note/",
+    "comingSoon": "敬請期待",
+    "dialogues": {
+      "sofa": {
+        "title": "🛋️ 軟綿綿梳化",
+        "text": "坐低休息一陣～ 點擊任何地板、傢俬或右下角「企起身」就可以隨時起身！"
+      },
+      "fridge": {
+        "title": "🧊 復古雪櫃",
+        "text": "點解要畀乜食材都有就係冇芫茜"
+      },
+      "plant": {
+        "title": "🌿 客廳小盆栽",
+        "text": "綠油油嘅小盆栽精神爽利，好似為你今日生日打氣咁！"
+      },
+      "tree": {
+        "title": "🌳 庭院大樹",
+        "text": "晚風吹過樹葉沙沙作響，螢火蟲喺樹梢旁邊飛嚟飛去～"
+      },
+      "flowers": {
+        "title": "🌸 庭院花圃",
+        "text": "夜色下依然開得燦爛嘅小花，祝你每一日都充滿色彩！"
+      },
+      "roadGate": {
+        "title": "🚧 馬路閘口「敬請期待」",
+        "text": "前方通往更廣闊嘅冒險地圖正在施工中——敬請期待下一個章節！"
+      }
+    }
+  }
+}

@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0b132b" />
-  <title>Happy Birthday, Bailey! • From Will</title>
+  <title>Happy Birthday</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
@@ -84,6 +84,12 @@
       max-width: 430px;
       margin: 0 auto;
       padding: 0 14px calc(48px + env(safe-area-inset-bottom));
+    }
+
+    .card-load-status {
+      margin: 0 auto;
+      padding: 24px 16px;
+      text-align: center;
     }
 
     .story-section {
@@ -594,7 +600,8 @@
       right: 10px;
       z-index: 6;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
       gap: 6px;
     }
 
@@ -786,39 +793,6 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-    }
-
-    .film-preview-footer {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(212, 175, 55, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .film-helper-text {
-      font-size: 0.72rem;
-      color: rgba(251, 247, 239, 0.68);
-      line-height: 1.35;
-    }
-
-    .file-upload-pill {
-      min-height: 40px;
-      padding: 0 13px;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid rgba(243, 213, 122, 0.5);
-      color: var(--gold-bright);
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-      flex-shrink: 0;
     }
 
     /* Section 4: Personal Birthday Letter (Warm Cream Paper) */
@@ -1114,9 +1088,25 @@
       padding: 0;
     }
 
+    #gameFullscreenBtn {
+      width: auto;
+      min-width: 34px;
+      gap: 5px;
+      padding-inline: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    #gameFullscreenBtn .screen-icon { font: 21px/1 sans-serif; }
+    @media (max-width: 410px) {
+      #gameFullscreenBtn .screen-label { display: none; }
+    }
+
     .game-stage {
       position: relative;
       flex: 1;
+      min-height: 0;
+      container-type: size;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1137,6 +1127,21 @@
       background: #070d1f;
     }
 
+    @supports (width: 1cqh) {
+      .canvas-frame { width: min(100cqw, calc(100cqh * 4 / 3)); max-width: none; }
+    }
+
+    #pixelGameOverlay.expanded .game-stage { padding: 0; background: #121c2e; }
+    #pixelGameOverlay.expanded .canvas-frame { border: 0; border-radius: 0; }
+    #pixelGameOverlay.expanded .game-top-bar {
+      height: calc(40px + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
+    }
+    #pixelGameOverlay.expanded .game-bottom-bar {
+      height: calc(34px + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
     #pixelCanvas {
       width: 100%;
       height: 100%;
@@ -1144,63 +1149,6 @@
       image-rendering: pixelated;
       image-rendering: crisp-edges;
       touch-action: manipulation;
-      cursor: pointer;
-    }
-
-    .festival-toast {
-      position: absolute;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-14px);
-      z-index: 25;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(14, 23, 48, 0.94);
-      border: 1.5px solid var(--gold-bright);
-      color: var(--gold-highlight);
-      font-size: 0.76rem;
-      font-weight: 700;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .festival-toast.is-shown {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .debug-hud {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      z-index: 22;
-      background: rgba(7, 13, 31, 0.88);
-      border: 1px solid rgba(243, 213, 122, 0.55);
-      border-radius: 8px;
-      padding: 7px 9px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.65rem;
-      line-height: 1.45;
-      color: #e2e8f0;
-      display: none;
-      max-width: 220px;
-    }
-
-    .debug-hud.is-open {
-      display: block;
-    }
-
-    .debug-reset-btn {
-      margin-top: 5px;
-      padding: 3px 8px;
-      border-radius: 5px;
-      border: 1px solid var(--gold-bright);
-      background: #1b2d5b;
-      color: var(--gold-bright);
-      font-size: 0.65rem;
-      font-weight: 700;
       cursor: pointer;
     }
 
@@ -1290,6 +1238,172 @@
       align-items: center;
     }
 
+    .game-pad { display: none; }
+
+    @media (orientation: portrait) and (max-width: 600px) {
+      #pixelGameOverlay {
+        --pad-key: clamp(44px, 6.5dvh, 56px);
+        --message-space: 98px;
+        background: #101d36;
+      }
+      #pixelGameOverlay .game-top-bar {
+        height: auto;
+        padding: calc(8px + env(safe-area-inset-top)) 10px 8px;
+      }
+      .game-exit-btn, .hud-icon-btn, .stand-up-pill {
+        min-width: 44px;
+        min-height: 44px;
+        touch-action: manipulation;
+      }
+      #gameFullscreenBtn { min-width: 44px; }
+      #gameFullscreenBtn .screen-label { display: none; }
+
+      #pixelGameOverlay .game-stage {
+        padding: 0 0 var(--message-space);
+        overflow: visible;
+        background: transparent;
+      }
+      #pixelGameOverlay .canvas-frame {
+        width: 100%;
+        max-width: calc(100cqh * 4 / 3);
+        border: 0;
+        border-radius: 0;
+        overflow: visible;
+        box-shadow: 0 2px 0 #93734b, 0 -2px 0 #93734b;
+      }
+      .pixel-dialogue {
+        top: calc(100% + 10px);
+        bottom: auto;
+        padding: 8px 48px 8px 10px;
+        max-height: calc(var(--message-space) - 14px);
+        overflow-y: auto;
+        box-shadow: none;
+      }
+      .dlg-close { top: 3px; right: 3px; width: 44px; height: 44px; }
+      .dlg-title { margin-bottom: 2px; }
+      .dlg-text { line-height: 1.35; }
+
+      #pixelGameOverlay .game-bottom-bar {
+        position: relative;
+        height: auto;
+        padding: 0 0 calc(clamp(14px, 5dvh, 48px) + env(safe-area-inset-bottom));
+        justify-content: center;
+        background: transparent;
+        border: 0;
+      }
+      .hint-tip { display: none; }
+      .stand-up-pill {
+        position: absolute;
+        right: 8px;
+        padding: 0 10px;
+      }
+      .game-pad {
+        display: grid;
+        grid-template: repeat(3, var(--pad-key)) / repeat(3, var(--pad-key));
+        gap: 3px;
+        touch-action: none;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+      }
+      .game-pad button {
+        display: grid;
+        place-items: center;
+        padding: 0;
+        border: 1px solid #917346;
+        border-radius: 8px;
+        background: #23375b;
+        box-shadow: inset 0 2px #354d75, 0 3px #070e20;
+        color: var(--gold-bright);
+        font: 20px/1 var(--font-ui);
+        touch-action: none;
+      }
+      .game-pad button:active { transform: translateY(2px); background: #38517a; }
+      .game-pad [data-step="up"] { grid-area: 1 / 2; }
+      .game-pad [data-step="left"] { grid-area: 2 / 1; }
+      .game-pad [data-step="right"] { grid-area: 2 / 3; }
+      .game-pad [data-step="down"] { grid-area: 3 / 2; }
+      .game-pad::before {
+        content: "";
+        grid-area: 2 / 2;
+        place-self: center;
+        width: 12px;
+        height: 12px;
+        transform: rotate(45deg);
+        background: #d4af61;
+        box-shadow: 0 0 0 4px #23375b;
+      }
+    }
+
+    @media (orientation: portrait) and (max-width: 600px) and (max-height: 615px) {
+      .game-pad {
+        grid-template: 44px / repeat(4, 44px);
+        gap: 6px;
+      }
+      .game-pad button[data-step] { grid-area: auto; }
+      .game-pad::before { display: none; }
+      #pixelGameOverlay .game-bottom-bar { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+      .stand-up-pill { padding: 0 5px; right: 4px; }
+    }
+
+    /* In landscape the controls occupy the space beside the full-height map. */
+    @media (orientation: landscape) and (max-height: 540px) {
+      #pixelGameOverlay.is-open {
+        --side-inset: max(env(safe-area-inset-left), env(safe-area-inset-right));
+        --rail: calc(54px + var(--side-inset));
+        --map-width: min(calc(100dvh * 4 / 3), calc(100% - 2 * var(--rail)));
+        display: grid;
+        grid-template-columns: 1fr var(--map-width) 1fr;
+        grid-template-rows: minmax(0, 1fr) auto;
+        background: #101d36;
+      }
+
+      .game-top-bar { display: contents; }
+      .game-top-left, .game-top-right, .game-bottom-bar {
+        min-width: 0;
+        flex-direction: column;
+        align-self: start;
+        gap: 12px;
+        padding-top: max(12px, env(safe-area-inset-top));
+      }
+      .game-top-left { grid-area: 1 / 1; padding-left: var(--side-inset); }
+      .game-top-right { grid-area: 1 / 3; padding-right: var(--side-inset); }
+      .game-scene-pill, .hint-tip, #gameFullscreenBtn .screen-label { display: none; }
+      .game-exit-btn, .hud-icon-btn, #gameFullscreenBtn {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        font-size: 1.15rem;
+      }
+      .game-exit-btn .exit-label { display: none; }
+      #pixelGameOverlay .game-stage {
+        grid-area: 1 / 2 / 3 / 3;
+        padding: 0;
+        background: transparent;
+      }
+      .canvas-frame {
+        width: 100%;
+        max-width: none;
+        border: 0;
+        border-radius: 0;
+      }
+      #pixelGameOverlay .game-bottom-bar {
+        grid-area: 2 / 3;
+        height: auto;
+        padding: 0 var(--side-inset) max(10px, env(safe-area-inset-bottom)) 0;
+        background: transparent;
+        border: 0;
+      }
+      .stand-up-pill {
+        min-height: 44px;
+        padding: 0 4px;
+        border-radius: 8px;
+        font-size: 0.78rem;
+      }
+      .pixel-dialogue { bottom: max(8px, env(safe-area-inset-bottom)); }
+      .dlg-close { width: 36px; height: 36px; }
+      .pixel-dialogue { padding-right: 48px; }
+    }
+
     /* Pastel Cream & Coral Furniture Modals */
     .game-modal-backdrop {
       position: fixed;
@@ -1319,6 +1433,16 @@
       color: #2D2A32;
       padding: 20px 18px 18px;
       box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (orientation: portrait) and (max-width: 600px) {
+      .game-modal-backdrop {
+        padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+      }
+      .pastel-modal { max-height: 100%; overscroll-behavior: contain; }
+      .pastel-modal .modal-close-x { width: 44px; height: 44px; top: 6px; right: 6px; }
+      .pastel-modal .modal-header-title { margin-right: 36px; margin-bottom: 12px; }
+      .pastel-modal .btn-dark-pill, .pastel-modal .btn-white-pill { min-height: 44px; }
     }
 
     .modal-close-x {
@@ -1362,41 +1486,17 @@
       background-size: 10px 10px;
       border: 2px solid #C6A782;
       padding: 16px 14px;
-      perspective: 1000px;
     }
 
-    .polaroid-3d-wrap {
+    .polaroid-card {
       width: 100%;
       max-width: 260px;
-      height: 310px;
+      min-height: 310px;
       margin: 0 auto;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1);
-      cursor: pointer;
-    }
-
-    .polaroid-3d-wrap.is-flipped {
-      transform: rotateY(180deg);
-    }
-
-    .polaroid-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
       border-radius: 6px;
       background: #FFFFFF;
       padding: 12px 12px 14px;
       box-shadow: 0 12px 24px rgba(45, 42, 50, 0.22);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .polaroid-back {
-      transform: rotateY(180deg);
-      background: #FFF9F0;
-      justify-content: space-between;
-      text-align: left;
     }
 
     .polaroid-photo-box {
@@ -1421,52 +1521,14 @@
       font-weight: 700;
       color: #2D2A32;
       text-align: center;
+      overflow-wrap: anywhere;
     }
 
-    .polaroid-date {
+    .polaroid-counter {
       font-size: 0.68rem;
       color: #8A7F8D;
       text-align: center;
       margin-top: 2px;
-    }
-
-    .voice-note-box {
-      margin-top: 10px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: #FFEFEF;
-      border: 1px solid #FFB8B8;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .voice-play-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: #FF7B7B;
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .waveform-bars {
-      display: flex;
-      align-items: center;
-      gap: 2.5px;
-      height: 22px;
-      flex: 1;
-    }
-
-    .waveform-bars span {
-      flex: 1;
-      background: #FF7B7B;
-      border-radius: 2px;
-      height: var(--h, 40%);
-      transition: height 0.15s ease;
     }
 
     .polaroid-actions {
@@ -1498,62 +1560,6 @@
       font-weight: 700;
       font-size: 0.82rem;
       cursor: pointer;
-    }
-
-    /* Friendship Wrapped Modal */
-    .wrapped-card {
-      position: relative;
-      border-radius: 18px;
-      padding: 16px;
-      min-height: 340px;
-      color: #FFFFFF;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .wrapped-bars {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
-      z-index: 3;
-    }
-
-    .wrapped-bar {
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.32);
-    }
-
-    .wrapped-bar.is-done {
-      background: #FFFFFF;
-    }
-
-    .wrapped-stat-row {
-      margin: 8px 0;
-    }
-
-    .wrapped-stat-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .wrapped-stat-track {
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.25);
-      overflow: hidden;
-    }
-
-    .wrapped-stat-fill {
-      height: 100%;
-      background: #FDE047;
-      border-radius: 999px;
     }
 
     /* Turntable Modal */
@@ -1667,44 +1673,6 @@
       cursor: crosshair;
     }
 
-    /* Gacha Modal */
-    .gacha-pill-count {
-      display: inline-block;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: #EDE9FE;
-      color: #6D28D9;
-      font-size: 0.74rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .gacha-machine-art {
-      width: 170px;
-      margin: 6px auto 12px;
-      text-align: center;
-    }
-
-    .gacha-machine-art.is-shaking {
-      animation: gachaShake 0.55s ease-in-out;
-    }
-
-    @keyframes gachaShake {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-6deg); }
-      50% { transform: rotate(6deg); }
-      75% { transform: rotate(-4deg); }
-    }
-
-    .gacha-card-reveal {
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-      border: 1.5px solid #E5E7EB;
-      background: #FFFFFF;
-      text-align: center;
-    }
-
     /* Mailbox Envelope Modal */
     .envelope-box {
       position: relative;
@@ -1731,6 +1699,10 @@
       transform: rotateX(180deg);
     }
 
+    .envelope-letter-content p {
+      margin: 0 0 8px;
+    }
+
     .red-wax-btn {
       width: 56px;
       height: 56px;
@@ -1744,38 +1716,14 @@
       box-shadow: 0 6px 16px rgba(153, 27, 27, 0.4);
     }
 
-    /* Customizer Form */
-    .cust-field {
-      margin-bottom: 10px;
-      text-align: left;
-    }
-
-    .cust-field label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #4B5563;
-      margin-bottom: 4px;
-    }
-
-    .cust-field input,
-    .cust-field textarea {
-      width: 100%;
-      border-radius: 10px;
-      border: 1.5px solid #D1D5DB;
-      padding: 8px 10px;
-      font-family: var(--font-ui);
-      font-size: 0.85rem;
-      color: #1F2937;
-      background: #FFFFFF;
-    }
   </style>
 </head>
 <body>
   <canvas id="starlight-canvas"></canvas>
   <canvas id="fx-canvas"></canvas>
 
-  <main class="app-shell">
+  <p class="card-load-status" id="cardLoadStatus" role="status">正在載入生日卡…</p>
+  <main class="app-shell" id="cardApp" hidden>
     <!-- SECTION 1: FULL-SCREEN PORTRAIT COVER -->
     <section id="sec-cover" class="story-section cover-section is-visible">
       <div class="cover-outer">
@@ -1824,8 +1772,8 @@
           <div class="cover-center">
             <h1 class="foil-title">Happy Birthday</h1>
             <div class="gold-divider"></div>
-            <h2 class="recipient-title" id="coverRecipient">Bailey</h2>
-            <p class="cover-subtitle" id="coverSubtitle">FROM WILL • WITH MEMORIES &amp; PIXEL HOME</p>
+            <h2 class="recipient-title" id="coverRecipient"></h2>
+            <p class="cover-subtitle" id="coverSubtitle"></p>
           </div>
 
           <!-- Bottom -->
@@ -1904,15 +1852,11 @@
 
       <div class="film-card">
         <div class="film-viewport" id="filmViewport">
-          <div class="film-progress-row" id="filmProgressRow">
-            <div class="film-prog-track" data-idx="0"><div class="film-prog-fill" id="filmProg0"></div></div>
-            <div class="film-prog-track" data-idx="1"><div class="film-prog-fill" id="filmProg1"></div></div>
-            <div class="film-prog-track" data-idx="2"><div class="film-prog-fill" id="filmProg2"></div></div>
-          </div>
+          <div class="film-progress-row" id="filmProgressRow"></div>
 
           <div class="film-rec-badge">
             <span class="rec-dot"></span>
-            <span id="filmRecCounter">01 / 03</span>
+            <span id="filmRecCounter"></span>
           </div>
 
           <div class="sprocket-strip sprocket-left"></div>
@@ -1924,8 +1868,8 @@
           <div class="film-vignette"></div>
 
           <div class="film-caption-box" id="filmCaptionBox">
-            <span class="film-chapter-pill" id="filmChapterBadge">01 / 初識變熟</span>
-            <p class="film-subtitle-text" id="filmSubtitleText">這一個是剛剛認識你，開始變熟，影咗你瞓覺</p>
+            <span class="film-chapter-pill" id="filmChapterBadge"></span>
+            <p class="film-subtitle-text" id="filmSubtitleText"></p>
           </div>
         </div>
 
@@ -1939,12 +1883,6 @@
             <button type="button" class="circle-gold-btn" id="filmNextBtn" aria-label="Next Slide">›</button>
           </div>
           <button type="button" class="replay-gold-pill" id="filmReplayBtn">↺ 重播</button>
-        </div>
-
-        <div class="film-preview-footer">
-          <div class="film-helper-text">可一次揀選多張本地相片同步預覽影片與拍立得</div>
-          <label class="file-upload-pill" for="localPhotoPicker">預覽本地相片 / Load Photos</label>
-          <input type="file" id="localPhotoPicker" accept="image/*" multiple hidden />
         </div>
       </div>
     </section>
@@ -1970,15 +1908,11 @@
         </svg>
 
         <div class="letter-ornament">✦</div>
-        <h2 class="letter-greeting" id="letterGreeting">Dearest Bailey,</h2>
-        <div class="letter-body" id="letterBody">
-          <p>生日快樂！回頭睇返我哋由啱啱認識、喺車上面偷影你瞓覺開始，到後來陸運會一齊衝線、一齊笑到癲嘅日子，真係覺得有你呢個朋友好難得。</p>
-          <p>無論係你意氣風發嘅全盛時期，定係偶爾情緒低落、覺得塊拼圖好似少咗一角嘅時候，我都好慶幸自己一直喺旁邊見證住你嘅成長同堅持。</p>
-          <p>新嘅一歲，希望你繼續保持住你獨有嘅 Aura 同幽默感，煩惱少啲、開心多啲，任何時候想搵人傾偈或者吹水，我隨時都喺度！</p>
-        </div>
+        <h2 class="letter-greeting" id="letterGreeting"></h2>
+        <div class="letter-body" id="letterBody"></div>
         <div class="letter-signature">
-          <div class="sig-kicker">WITH FRIENDSHIP &amp; BEST WISHES,</div>
-          <div class="sig-name" id="letterSender">Will</div>
+          <div class="sig-kicker" id="letterSignOff"></div>
+          <div class="sig-name" id="letterSender"></div>
         </div>
       </div>
     </section>
@@ -2035,7 +1969,7 @@
           </svg>
         </div>
 
-        <div class="wish-reveal-pill" id="wishRevealPill">✨ Make a wish, Bailey! ✨</div>
+        <div class="wish-reveal-pill" id="wishRevealPill"></div>
 
         <div class="cake-btn-stack">
           <button type="button" class="navy-gold-pill" id="blowCandlesBtn">🎂 吹熄蠟燭 / Blow Out Candles</button>
@@ -2045,7 +1979,7 @@
           </div>
         </div>
 
-        <div class="cake-footer" id="cakeFooterSig">With friendship &amp; best wishes, Will</div>
+        <div class="cake-footer" id="cakeFooterSig"></div>
       </div>
     </section>
   </main>
@@ -2056,30 +1990,18 @@
   <div id="pixelGameOverlay" aria-hidden="true">
     <div class="game-top-bar">
       <div class="game-top-left">
-        <button type="button" class="game-exit-btn" id="gameExitBtn">⏏ 返回主頁</button>
+        <button type="button" class="game-exit-btn" id="gameExitBtn" aria-label="返回主頁" title="返回主頁">⏏<span class="exit-label"> 返回主頁</span></button>
         <span class="game-scene-pill" id="gameScenePill">🏠 屋企大廳</span>
       </div>
       <div class="game-top-right">
+        <button type="button" class="hud-icon-btn" id="gameFullscreenBtn" title="全螢幕" aria-label="全螢幕" aria-pressed="false"><span class="screen-icon" aria-hidden="true">⛶</span><span class="screen-label" aria-hidden="true">全螢幕</span></button>
         <button type="button" class="hud-icon-btn" id="gameSoundBtn" title="Toggle Sound">🔊</button>
-        <button type="button" class="hud-icon-btn" id="gameFestivalBtn" title="HK Festival Decor">🗓️</button>
-        <button type="button" class="hud-icon-btn" id="gameCustomizeBtn" title="NFC Gift Customizer">✏️</button>
-        <button type="button" class="hud-icon-btn" id="gameDebugBtn" title="Debug HUD">🐞</button>
       </div>
     </div>
 
     <div class="game-stage">
       <div class="canvas-frame">
         <canvas id="pixelCanvas" width="320" height="240"></canvas>
-
-        <div class="festival-toast" id="festivalToast">🗓️ 節日模式：自動偵測</div>
-
-        <div class="debug-hud" id="debugHud">
-          <div id="debugStats">FPS: 60 | Scene: living</div>
-          <div id="debugTile">Tile: (10, 8) | Path: 0</div>
-          <div id="debugFest">Fest: Auto (Normal)</div>
-          <div id="debugErrors">✅ 0 Errors</div>
-          <button type="button" class="debug-reset-btn" id="debugResetPosBtn">↺ 重設位置</button>
-        </div>
 
         <div class="pixel-dialogue" id="pixelDialogue">
           <button type="button" class="dlg-close" id="dlgCloseBtn">✕</button>
@@ -2091,10 +2013,14 @@
 
     <div class="game-bottom-bar">
       <div class="hint-tip">👆 點擊地板行路・點擊傢俬互動</div>
+      <div class="game-pad" role="group" aria-label="移動方向">
+        <button type="button" data-step="left" aria-label="向左行">◀︎</button>
+        <button type="button" data-step="up" aria-label="向上行">▲</button>
+        <button type="button" data-step="down" aria-label="向下行">▼</button>
+        <button type="button" data-step="right" aria-label="向右行">▶︎</button>
+      </div>
       <button type="button" class="stand-up-pill" id="standUpBtn">企起身</button>
     </div>
-  </div>
-
   <!-- ============================================================
        FURNITURE & INTERACTIVE MODALS
        ============================================================ -->
@@ -2103,29 +2029,14 @@
     <div class="pastel-modal">
       <button type="button" class="modal-close-x" data-close-modal="modalPolaroid">✕</button>
       <h3 class="modal-header-title">📺 回憶拍立得水松板</h3>
-      <p class="modal-header-sub">左右滑動或點擊相片翻轉背面手寫筆記與語音</p>
       <div class="corkboard-panel" id="corkboardSwipeArea">
-        <div class="polaroid-3d-wrap" id="polaroidCardWrap">
-          <div class="polaroid-face polaroid-front">
-            <div class="polaroid-photo-box" id="polPhotoFront"></div>
-            <div class="polaroid-caption" id="polFrontTitle">初識瞓覺偷拍</div>
-            <div class="polaroid-date" id="polFrontDate">CHAPTER 01 • MEMORY SNAP</div>
-          </div>
-          <div class="polaroid-face polaroid-back">
-            <div>
-              <div style="font-size:0.72rem;font-weight:800;color:#FF7B7B;letter-spacing:0.08em;" id="polBackDate">HANDWRITTEN NOTE</div>
-              <p style="font-family:var(--font-tc);font-size:0.9rem;line-height:1.65;color:#2D2A32;margin:10px 0;" id="polBackNote">筆記內容</p>
-            </div>
-            <div class="voice-note-box">
-              <button type="button" class="voice-play-btn" id="polVoiceBtn">▶</button>
-              <div class="waveform-bars" id="polWaveform"></div>
-              <span style="font-size:0.7rem;font-weight:700;color:#6E6875;">0:06</span>
-            </div>
-          </div>
+        <div class="polaroid-card">
+          <div class="polaroid-photo-box" id="polPhoto"></div>
+          <div class="polaroid-caption" id="polCaption"></div>
+          <div class="polaroid-counter" id="polCounter"></div>
         </div>
       </div>
       <div class="polaroid-actions">
-        <button type="button" class="btn-white-pill" id="polFlipBtn">🔄 Flip Note</button>
         <button type="button" class="btn-dark-pill" id="polNextBtn">Next Photo →</button>
       </div>
     </div>
@@ -2136,12 +2047,7 @@
     <div class="pastel-modal">
       <button type="button" class="modal-close-x" data-close-modal="modalWrapped">✕</button>
       <h3 class="modal-header-title">📚 Friendship Wrapped</h3>
-      <p class="modal-header-sub">點擊畫面左側返回、右側下一頁</p>
-      <div class="wrapped-card" id="wrappedCard">
-        <div class="wrapped-bars" id="wrappedBars"></div>
-        <div id="wrappedSlideContent" style="margin:auto 0;"></div>
-        <div style="font-size:0.72rem;opacity:0.85;text-align:center;" id="wrappedCounter">1 / 5</div>
-      </div>
+      <p class="modal-header-sub" id="wrappedNotice"></p>
     </div>
   </div>
 
@@ -2187,8 +2093,8 @@
         <div style="font-size:0.78rem;font-weight:800;color:#D94E4E;">🎉 恭喜解鎖！用手指刮開銀漆領取：</div>
         <div class="scratch-box">
           <div style="font-size:0.72rem;font-weight:700;color:#6E6875;">BIRTHDAY VIP VOUCHER</div>
-          <div style="font-size:1.05rem;font-weight:800;color:#2D2A32;margin:4px 0;" id="voucherRewardText">Will 請食大餐 + 珍珠奶茶任飲券</div>
-          <div style="font-size:0.7rem;color:#D94E4E;">憑截圖向 Will 兌換 • 永久有效</div>
+          <div style="font-size:1.05rem;font-weight:800;color:#2D2A32;margin:4px 0;" id="voucherRewardText"></div>
+          <div style="font-size:0.7rem;color:#D94E4E;" id="voucherRedeemText"></div>
           <canvas id="scratchCanvas"></canvas>
         </div>
         <button type="button" class="btn-white-pill" id="instantScratchBtn" style="margin-top:8px;">✨ 直接刮開</button>
@@ -2198,35 +2104,10 @@
 
   <!-- 5. Memory Gacha Modal (Gacha Machine) -->
   <div class="game-modal-backdrop" id="modalGacha">
-    <div class="pastel-modal" style="text-align:center;">
+    <div class="pastel-modal">
       <button type="button" class="modal-close-x" data-close-modal="modalGacha">✕</button>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding-right:34px;">
-        <h3 class="modal-header-title" style="margin:0;">🔮 回憶扭蛋機</h3>
-        <span class="gacha-pill-count" id="gachaCountPill">Collected 0 / 12</span>
-      </div>
-      <p class="modal-header-sub" style="text-align:left;margin-top:4px;">收集全部 12 款友情紀念扭蛋！</p>
-
-      <div class="gacha-machine-art" id="gachaMachineArt">
-        <svg viewBox="0 0 140 165" width="140">
-          <rect x="34" y="8" width="72" height="12" rx="6" fill="#FF7B7B"/>
-          <circle cx="70" cy="64" r="46" fill="#E0F2FE" stroke="#FF7B7B" stroke-width="4"/>
-          <circle cx="56" cy="54" r="11" fill="#FDE047"/>
-          <circle cx="82" cy="50" r="11" fill="#F472B6"/>
-          <circle cx="70" cy="72" r="11" fill="#60A5FA"/>
-          <circle cx="52" cy="76" r="10" fill="#A78BFA"/>
-          <circle cx="86" cy="74" r="10" fill="#34D399"/>
-          <rect x="28" y="106" width="84" height="52" rx="12" fill="#FF7B7B"/>
-          <circle cx="70" cy="130" r="13" fill="#FFFBF5" stroke="#D94E4E" stroke-width="2"/>
-          <rect x="67" y="121" width="6" height="18" rx="2" fill="#FF7B7B" id="gachaCrankBar"/>
-          <rect x="52" y="146" width="36" height="8" rx="4" fill="#2D2A32"/>
-        </svg>
-      </div>
-
-      <div class="gacha-card-reveal" id="gachaResultCard">
-        <div style="font-size:0.78rem;color:#6E6875;">撳下面掣轉動扭蛋機，睇下抽中邊張回憶卡！</div>
-      </div>
-
-      <button type="button" class="btn-dark-pill" id="spinGachaBtn" style="width:100%;height:46px;font-size:0.92rem;">轉動扭蛋機 ✨</button>
+      <h3 class="modal-header-title">🔮 回憶扭蛋機</h3>
+      <p class="modal-header-sub" id="gachaNotice"></p>
     </div>
   </div>
 
@@ -2240,91 +2121,20 @@
         <div class="envelope-flap"></div>
         <button type="button" class="red-wax-btn" id="openEnvelopeSealBtn">拆信</button>
         <div id="envelopeLetterBody" style="display:none;text-align:left;margin-top:12px;">
-          <div style="font-weight:800;color:#161f33;margin-bottom:6px;" id="envGreeting">To Bailey,</div>
-          <div style="font-family:var(--font-tc);font-size:0.86rem;line-height:1.68;color:#2D2A32;" id="envContent"></div>
-          <div style="margin-top:10px;font-weight:700;color:#A67C1E;text-align:right;" id="envSender">— Will</div>
+          <div style="font-weight:800;color:#161f33;margin-bottom:6px;" id="envGreeting"></div>
+          <div class="envelope-letter-content" style="font-family:var(--font-tc);font-size:0.86rem;line-height:1.68;color:#2D2A32;" id="envContent"></div>
+          <div style="margin-top:14px;text-align:right;">
+            <div class="sig-kicker" id="envSignOff"></div>
+            <div style="margin-top:4px;font-weight:700;font-style:italic;color:#A67C1E;" id="envSender"></div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 7. NFC Gift Customizer Modal (HUD Pencil) -->
-  <div class="game-modal-backdrop" id="modalCustomizer">
-    <div class="pastel-modal">
-      <button type="button" class="modal-close-x" data-close-modal="modalCustomizer">✕</button>
-      <h3 class="modal-header-title">✏️ NFC 禮物自訂器</h3>
-      <p class="modal-header-sub">修改資料並一鍵產生專屬 NFC 連結</p>
-      <div class="cust-field">
-        <label for="custTo">壽星名字 (Recipient Name)</label>
-        <input type="text" id="custTo" value="Bailey" />
-      </div>
-      <div class="cust-field">
-        <label for="custFrom">送禮人 (Sender Name)</label>
-        <input type="text" id="custFrom" value="Will" />
-      </div>
-      <div class="cust-field">
-        <label for="custVoucher">生日刮刮卡獎品 (Voucher Title)</label>
-        <input type="text" id="custVoucher" value="Will 請食大餐 + 珍珠奶茶任飲券" />
-      </div>
-      <div class="cust-field">
-        <label for="custMsg">生日祝福內容 (用 | 分隔段落)</label>
-        <textarea id="custMsg" rows="3"></textarea>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:12px;">
-        <button type="button" class="btn-dark-pill" id="custSaveBtn" style="flex:1;">儲存</button>
-        <button type="button" class="btn-white-pill" id="custCopyLinkBtn" style="flex:1.3;">🔗 複製 NFC 連結</button>
-      </div>
-      <div id="custStatusMsg" style="font-size:0.74rem;color:#059669;font-weight:700;margin-top:8px;text-align:center;"></div>
-    </div>
-  </div>
+  </div><!-- #pixelGameOverlay -->
 
   <script>
-    /* =========================================================================
-       1. SafeStorage Namespace (Sandboxed localStorage with in-memory fallback)
-       ========================================================================= */
-    const SafeStorage = (() => {
-      const memoryStore = Object.create(null);
-
-      function get(key, fallback = null) {
-        try {
-          const val = window.localStorage.getItem(key);
-          return val !== null ? val : (key in memoryStore ? memoryStore[key] : fallback);
-        } catch (e) {
-          return key in memoryStore ? memoryStore[key] : fallback;
-        }
-      }
-
-      function set(key, value) {
-        memoryStore[key] = String(value);
-        try {
-          window.localStorage.setItem(key, String(value));
-          return true;
-        } catch (e) {
-          return false;
-        }
-      }
-
-      function getJSON(key, fallback) {
-        const raw = get(key, null);
-        if (!raw) return fallback;
-        try {
-          return JSON.parse(raw);
-        } catch (e) {
-          return fallback;
-        }
-      }
-
-      function setJSON(key, obj) {
-        try {
-          return set(key, JSON.stringify(obj));
-        } catch (e) {
-          return false;
-        }
-      }
-
-      return { get, set, getJSON, setJSON };
-    })();
-
     /* =========================================================================
        2. SoundEngine Namespace (100% Web Audio API Synthesized Audio)
        ========================================================================= */
@@ -2418,14 +2228,6 @@
         notes.forEach(([f, dur, d]) => playTone(f, dur, "triangle", 0.095, d));
       }
 
-      function playVoiceNoteSnippet(seedIdx = 0) {
-        const base = [330, 392, 440, 493.88, 523.25][seedIdx % 5];
-        for (let i = 0; i < 10; i++) {
-          const f = base * (0.85 + ((i * 7 + seedIdx) % 5) * 0.12);
-          playTone(f, 0.16, "sine", 0.06, i * 0.16);
-        }
-      }
-
       function startBGM(trackIdx = currentTrack) {
         currentTrack = ((trackIdx % TRACKS.length) + TRACKS.length) % TRACKS.length;
         stopBGM();
@@ -2479,7 +2281,6 @@
         play8BitBoot,
         playStep,
         playHappyBirthday,
-        playVoiceNoteSnippet,
         startBGM,
         stopBGM,
         toggleMute,
@@ -2646,83 +2447,16 @@
        4. HomeApp Namespace (Cover, Cartridge, 35mm Film, Letter, Cake)
        ========================================================================= */
     const HomeApp = (() => {
-      const DEFAULT_PARAGRAPHS = [
-        "生日快樂！回頭睇返我哋由啱啱認識、喺車上面偷影你瞓覺開始，到後來陸運會一齊衝線、一齊笑到癲嘅日子，真係覺得有你呢個朋友好難得。",
-        "無論係你意氣風發嘅全盛時期，定係偶爾情緒低落、覺得塊拼圖好似少咗一角嘅時候，我都好慶幸自己一直喺旁邊見證住你嘅成長同堅持。",
-        "新嘅一歲，希望你繼續保持住你獨有嘅 Aura 同幽默感，煩惱少啲、開心多啲，任何時候想搵人傾偈或者吹水，我隨時都喺度！"
-      ];
+      function photoCaption(filename) {
+        const caption = filename.replace(/^\d+\.\s*/, "").replace(/\.[^.]+$/, "").toLowerCase();
+        return caption.replace(/^./u, char => char.toUpperCase()).replace(/\btat$/i, "TAT");
+      }
 
-      let config = {
-        to: "Bailey",
-        from: "Will",
-        voucher: "Will 請食大餐 + 珍珠奶茶任飲券",
-        paragraphs: [...DEFAULT_PARAGRAPHS]
-      };
+      function filmNumber(number) {
+        return String(number).padStart(2, "0");
+      }
 
-      // Updated photos provided by user (with graceful SVG fallback if image files are absent)
-      const FILM_SLIDES = [
-        {
-          src: "./How we become friends emmm.jpg",
-          badge: "01 / 初識變熟",
-          caption: "這一個是剛剛認識你，開始變熟，影咗你瞓覺",
-          kb: "kb-a",
-          theme: "bus"
-        },
-        {
-          src: "./photo of century.jpg",
-          badge: "02 / 戀愛全盛時期",
-          caption: "呢張係你戀愛全盛時期",
-          kb: "kb-b",
-          theme: "track"
-        },
-        {
-          src: "./The puzzles seems missing some part.....jpg",
-          badge: "03 / 陪伴低谷",
-          caption: "呢張係見證你情緒低落嘅時候",
-          kb: "kb-a",
-          theme: "fence"
-        }
-      ];
-
-      // Extra updated photos for the 5-card Polaroid Corkboard in Pixel Home
-      const EXTRA_POLAROID_PHOTOS = [
-        {
-          src: "./How we become friends emmm.jpg",
-          title: "初識車上瞓覺偷拍",
-          date: "MEMORY 01 • BUS NAP",
-          note: "啱啱認識你無耐，你喺旅遊巴上瞓到完全無防備，呢張經典相我珍藏到今日！",
-          theme: "bus"
-        },
-        {
-          src: "./photo of century.jpg",
-          title: "戀愛全盛時期留影",
-          date: "MEMORY 02 • GOLDEN ERA",
-          note: "黃昏運動場跑道上嘅世紀合照，嗰陣時成個人都散發住戀愛嘅光芒！",
-          theme: "track"
-        },
-        {
-          src: "./the last sport days, the last talking stage.jpg",
-          title: "最後一次陸運會獎牌",
-          date: "MEMORY 03 • SPORTS DAY",
-          note: "着住黃色 CPU 衫一齊喺跑道拎獎牌自拍，熱血又青春嘅最後一次陸運會！",
-          theme: "medal"
-        },
-        {
-          src: "./The puzzles seems missing some part.....jpg",
-          title: "少咗一角嘅拼圖時刻",
-          date: "MEMORY 04 • QUIET SUPPORT",
-          note: "就算情緒低落、覺得生活好似少咗一塊拼圖，記住我永遠都喺旁邊撐住你。",
-          theme: "fence"
-        },
-        {
-          src: "./when you are listening her voice message but not mine TAT.jpg",
-          title: "安埔里夜風聽語音",
-          date: "MEMORY 05 • ON PO LANE NIGHT",
-          note: "夜晚喺安埔里街燈下掛住聽人哋 voice message 唔聽我講嘢，笑死我 TAT！",
-          theme: "night"
-        }
-      ];
-
+      let memoryPhotos;
       let filmIdx = 0;
       let filmPlaying = true;
       let filmElapsed = 0;
@@ -2743,75 +2477,34 @@
         return `
           <div class="film-fallback-art" style="background:linear-gradient(160deg,${c1} 0%,${c2} 65%,#0b132b 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;position:relative;">
             <div style="width:92px;height:92px;border-radius:50%;border:2px solid ${accent};background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:2.4rem;box-shadow:0 0 28px rgba(243,213,122,0.28);">${emoji}</div>
-            <div style="margin-top:14px;font-family:var(--font-display);font-size:1rem;font-weight:700;color:${accent};letter-spacing:0.08em;">${label}</div>
-            <div style="margin-top:6px;font-size:0.72rem;color:rgba(251,247,239,0.72);">35MM ARCHIVE • TAP LOAD PHOTOS FOR LOCAL FILE</div>
+            <div style="margin-top:14px;font-family:var(--font-display);font-size:1rem;font-weight:700;color:${accent};letter-spacing:0.08em;">${escapeHTML(label)}</div>
           </div>
         `;
       }
 
-      function parseQueryAndStorage() {
-        const saved = SafeStorage.getJSON("nfc_bday_config_v1", null);
-        if (saved) {
-          config = { ...config, ...saved };
+      function applyCardContent({ recipient, sender, letter, voucher }) {
+        const greeting = `Dearest ${recipient},`;
+        const text = {
+          coverRecipient: recipient,
+          coverSubtitle: `FROM ${sender.toUpperCase()} • WITH MEMORIES & PIXEL HOME`,
+          letterGreeting: greeting,
+          letterSignOff: letter.signOff,
+          letterSender: sender,
+          wishRevealPill: `✨ Make a wish, ${recipient}! ✨`,
+          cakeFooterSig: `With friendship & best wishes, ${sender}`,
+          voucherRewardText: voucher,
+          voucherRedeemText: `憑截圖向 ${sender} 兌換 • 永久有效`,
+          envGreeting: greeting,
+          envSignOff: letter.signOff,
+          envSender: sender
+        };
+        for (const [id, value] of Object.entries(text)) {
+          document.getElementById(id).textContent = value;
         }
-        try {
-          const params = new URLSearchParams(window.location.search);
-          const toParam = params.get("to");
-          const fromParam = params.get("from");
-          const msgParam = params.get("msg");
-          const voucherParam = params.get("voucher");
-          if (toParam && toParam.trim()) config.to = toParam.trim();
-          if (fromParam && fromParam.trim()) config.from = fromParam.trim();
-          if (voucherParam && voucherParam.trim()) config.voucher = voucherParam.trim();
-          if (msgParam && msgParam.trim()) {
-            const lines = msgParam.split("|").map(s => s.trim()).filter(Boolean);
-            if (lines.length) config.paragraphs = lines;
-          }
-        } catch (e) {}
-        applyConfigToDOM();
-      }
-
-      function applyConfigToDOM() {
-        const to = config.to || "Bailey";
-        const from = config.from || "Will";
-
-        const coverRec = document.getElementById("coverRecipient");
-        const coverSub = document.getElementById("coverSubtitle");
-        const letterGreet = document.getElementById("letterGreeting");
-        const letterBody = document.getElementById("letterBody");
-        const letterSender = document.getElementById("letterSender");
-        const wishPill = document.getElementById("wishRevealPill");
-        const cakeSig = document.getElementById("cakeFooterSig");
-        const voucherText = document.getElementById("voucherRewardText");
-        const envGreeting = document.getElementById("envGreeting");
-        const envContent = document.getElementById("envContent");
-        const envSender = document.getElementById("envSender");
-
-        if (coverRec) coverRec.textContent = to;
-        if (coverSub) coverSub.textContent = `FROM ${from.toUpperCase()} • WITH MEMORIES & PIXEL HOME`;
-        if (letterGreet) letterGreet.textContent = `Dearest ${to},`;
-        if (letterBody) {
-          letterBody.innerHTML = config.paragraphs.map(p => `<p>${escapeHTML(p)}</p>`).join("");
-        }
-        if (letterSender) letterSender.textContent = from;
-        if (wishPill) wishPill.textContent = `✨ Make a wish, ${to}! ✨`;
-        if (cakeSig) cakeSig.textContent = `With friendship & best wishes, ${from}`;
-        if (voucherText) voucherText.textContent = config.voucher;
-        if (envGreeting) envGreeting.textContent = `To ${to},`;
-        if (envContent) envContent.innerHTML = config.paragraphs.map(p => `<p style="margin:0 0 8px;">${escapeHTML(p)}</p>`).join("");
-        if (envSender) envSender.textContent = `— ${from}`;
-
-        document.title = `Happy Birthday, ${to}! • From ${from}`;
-      }
-
-      function updateConfig(newCfg) {
-        config = { ...config, ...newCfg };
-        SafeStorage.setJSON("nfc_bday_config_v1", config);
-        applyConfigToDOM();
-      }
-
-      function getConfig() {
-        return { ...config, paragraphs: [...config.paragraphs] };
+        const letterHTML = letter.paragraphs.map(p => `<p>${escapeHTML(p)}</p>`).join("");
+        document.getElementById("letterBody").innerHTML = letterHTML;
+        document.getElementById("envContent").innerHTML = letterHTML;
+        document.title = `Happy Birthday, ${recipient}! • From ${sender}`;
       }
 
       function escapeHTML(str) {
@@ -2838,15 +2531,30 @@
         sections.forEach(s => obs.observe(s));
       }
 
+      function renderFilmProgress() {
+        const row = document.getElementById("filmProgressRow");
+        if (!row) return;
+        row.replaceChildren(...memoryPhotos.map((_, i) => {
+          const track = document.createElement("div");
+          track.className = "film-prog-track";
+          track.dataset.idx = i;
+          const fill = document.createElement("div");
+          fill.className = "film-prog-fill";
+          fill.id = `filmProg${i}`;
+          track.appendChild(fill);
+          return track;
+        }));
+      }
+
       function renderFilmSlides() {
         const container = document.getElementById("filmSlidesContainer");
         if (!container) return;
         container.innerHTML = "";
-        FILM_SLIDES.forEach((slide, i) => {
+        memoryPhotos.forEach((slide, i) => {
           const div = document.createElement("div");
-          div.className = `film-slide ${slide.kb} ${i === filmIdx ? "is-active" : ""}`;
+          div.className = `film-slide ${i % 2 === 0 ? "kb-a" : "kb-b"} ${i === filmIdx ? "is-active" : ""}`;
           const img = document.createElement("img");
-          img.alt = slide.badge;
+          img.alt = slide.caption;
           img.src = slide.src;
           img.onerror = () => {
             div.innerHTML = createFallbackArtHTML(slide.theme, slide.badge);
@@ -2862,15 +2570,15 @@
         slides.forEach((el, idx) => {
           el.classList.toggle("is-active", idx === filmIdx);
         });
-        const cur = FILM_SLIDES[filmIdx];
+        const cur = memoryPhotos[filmIdx];
         const counter = document.getElementById("filmRecCounter");
         const badge = document.getElementById("filmChapterBadge");
         const sub = document.getElementById("filmSubtitleText");
-        if (counter) counter.textContent = `0${filmIdx + 1} / 0${FILM_SLIDES.length}`;
+        if (counter) counter.textContent = cur.counter;
         if (badge) badge.textContent = cur.badge;
         if (sub) sub.textContent = cur.caption;
 
-        for (let i = 0; i < FILM_SLIDES.length; i++) {
+        for (let i = 0; i < memoryPhotos.length; i++) {
           const fill = document.getElementById(`filmProg${i}`);
           if (!fill) continue;
           if (i < filmIdx) fill.style.width = "100%";
@@ -2893,7 +2601,7 @@
           filmElapsed += dt;
           if (filmElapsed >= SLIDE_DURATION) {
             filmElapsed = 0;
-            filmIdx = (filmIdx + 1) % FILM_SLIDES.length;
+            filmIdx = (filmIdx + 1) % memoryPhotos.length;
             renderFilmSlides();
           } else {
             const fill = document.getElementById(`filmProg${filmIdx}`);
@@ -2998,18 +2706,17 @@
         const playBtn = document.getElementById("filmPlayPauseBtn");
         const replayBtn = document.getElementById("filmReplayBtn");
         const progRow = document.getElementById("filmProgressRow");
-        const photoInput = document.getElementById("localPhotoPicker");
 
         if (prevBtn) {
           prevBtn.addEventListener("click", () => {
-            filmIdx = (filmIdx - 1 + FILM_SLIDES.length) % FILM_SLIDES.length;
+            filmIdx = (filmIdx - 1 + memoryPhotos.length) % memoryPhotos.length;
             filmElapsed = 0;
             renderFilmSlides();
           });
         }
         if (nextBtn) {
           nextBtn.addEventListener("click", () => {
-            filmIdx = (filmIdx + 1) % FILM_SLIDES.length;
+            filmIdx = (filmIdx + 1) % memoryPhotos.length;
             filmElapsed = 0;
             renderFilmSlides();
           });
@@ -3037,24 +2744,6 @@
             });
           });
         }
-        if (photoInput) {
-          photoInput.addEventListener("change", (e) => {
-            const files = Array.from(e.target.files || []);
-            if (!files.length) return;
-            files.slice(0, 3).forEach((file, i) => {
-              const url = URL.createObjectURL(file);
-              FILM_SLIDES[i].src = url;
-            });
-            files.slice(0, EXTRA_POLAROID_PHOTOS.length).forEach((file, i) => {
-              const url = URL.createObjectURL(file);
-              EXTRA_POLAROID_PHOTOS[i].src = url;
-            });
-            filmIdx = 0;
-            filmElapsed = 0;
-            renderFilmSlides();
-          });
-        }
-
         const blowBtn = document.getElementById("blowCandlesBtn");
         const relightBtn = document.getElementById("relightCandlesBtn");
         const topBtn = document.getElementById("scrollTopBtn");
@@ -3067,22 +2756,25 @@
         }
       }
 
-      function init() {
-        parseQueryAndStorage();
+      function init(card) {
+        memoryPhotos = card.photos.map(({ filename, chapter, theme }, i, photos) => ({
+          src: `./photos/${encodeURIComponent(filename)}`,
+          badge: `${filmNumber(i + 1)} / ${chapter}`,
+          counter: `${filmNumber(i + 1)} / ${filmNumber(photos.length)}`,
+          caption: photoCaption(filename),
+          theme
+        }));
+        applyCardContent(card);
         initScrollReveal();
+        renderFilmProgress();
         renderFilmSlides();
         renderHomeCandles();
         bindEvents();
         requestAnimationFrame(filmTick);
+        return memoryPhotos;
       }
 
-      return {
-        init,
-        getConfig,
-        updateConfig,
-        createFallbackArtHTML,
-        EXTRA_POLAROID_PHOTOS
-      };
+      return { init, createFallbackArtHTML };
     })();
 
     /* =========================================================================
@@ -3108,31 +2800,6 @@
         2035: { cny: "2035-02-08", easter: "2035-03-25", midAutumn: "2035-09-16", xmas: "2035-12-25" }
       };
 
-      const FESTIVAL_MODES = ["auto", "cny", "easter", "midAutumn", "xmas", "normal"];
-      const FESTIVAL_LABELS = {
-        auto: "自動偵測",
-        cny: "農曆新年 🏮",
-        easter: "復活節 🐰",
-        midAutumn: "中秋節 🥮",
-        xmas: "聖誕節 🎄",
-        normal: "平日模式 ✨"
-      };
-
-      const GACHA_POOL = [
-        { id: 1, cat: "回憶瞬間", color: "#3B82F6", title: "旅遊巴瞓覺偷拍", desc: "剛認識變熟時嘅經典黑歷史，瞓到超香甜！" },
-        { id: 2, cat: "回憶瞬間", color: "#3B82F6", title: "黃昏運動場世紀合照", desc: "戀愛全盛時期嘅燦爛笑容，背景仲有彩蛋！" },
-        { id: 3, cat: "回憶瞬間", color: "#3B82F6", title: "最後陸運會銀牌", desc: "黃色 CPU 戰衣＋獎牌自拍，青春熱血滿分！" },
-        { id: 4, cat: "默契日常", color: "#10B981", title: "安埔里夜風聽語音", desc: "掛住聽人哋 voice message 唔理 Will 嘅名場面。" },
-        { id: 5, cat: "默契日常", color: "#10B981", title: "少咗一角嘅拼圖", desc: "就算低潮期，依然有朋友喺旁邊默默陪伴。" },
-        { id: 6, cat: "默契日常", color: "#10B981", title: "眼神確認笑場王", desc: "全場只有你同 Will 同時 get 到笑點。" },
-        { id: 7, cat: "專屬稱號", color: "#8B5CF6", title: "Aura 滿級主角", desc: "自帶氣場同戲劇張力嘅生日之星 Bailey！" },
-        { id: 8, cat: "專屬稱號", color: "#8B5CF6", title: "深夜樹洞傾訴專家", desc: "無論幾夜都肯聽朋友講心事嘅暖心擔當。" },
-        { id: 9, cat: "專屬稱號", color: "#8B5CF6", title: "CPU 傳奇跑手", desc: "運動場上最耀眼嘅黃色閃電。" },
-        { id: 10, cat: "生日祝福", color: "#F59E0B", title: "煩惱清零護身符", desc: "新一年所有壓力同唔開心統統自動彈走！" },
-        { id: 11, cat: "生日祝福", color: "#F59E0B", title: "食極唔肥美食券", desc: "珍珠奶茶同宵夜永遠零卡路里！" },
-        { id: 12, cat: "生日祝福", color: "#F59E0B", title: "友情長存黃金卡", desc: "由中學到將來，友誼永不散場！" }
-      ];
-
       let isOpen = false;
       let canvas, ctx;
       let scene = "living"; // "living" | "yard"
@@ -3150,20 +2817,18 @@
         pendingAction: null
       };
       let lastDoorTransition = 0;
-      let festivalMode = "auto";
-      let debugEnabled = false;
-      let liveErrors = [];
-      let fps = 60;
+      let activeFestival = "normal";
+      let nextFestivalCheck = 0;
       let lastLoopTs = 0;
       let particles = [];
+      let memoryPhotos;
+      let dialogues;
+      let dseNoteUrl;
 
       // Modal states
       let polaroidIdx = 0;
-      let polaroidFlipped = false;
-      let wrappedIdx = 0;
       let modalCandles = [false, false, false, false, false];
       let micStream = null;
-      let collectedGacha = SafeStorage.getJSON("nfc_gacha_collected_v1", []);
 
       // Scene 1: Living Room (20x15)
       // 0 = walkable, 1 = solid
@@ -3176,22 +2841,25 @@
         [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
         [1,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,1],
         [1,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,1,1,1],
-        [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1],
-        [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-        [1,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,1],
-        [1,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,1],
+        [1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1],
+        [1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+        [1,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,1],
+        [1,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,1],
         [1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1],
         [1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1],
         [1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1]
       ];
 
+      const cakeTable = { id: "cake", name: "生日蛋糕", rect: [1, 8, 4, 2], interact: [5, 9] };
+      const diningTable = { id: "diningTable", name: "木製餐枱", rect: [7, 10, 6, 2], interact: [9, 9] };
       const LIVING_OBJECTS = [
         { id: "fridge", name: "雪櫃", rect: [1, 2, 2, 2], interact: [2, 4] },
         { id: "tv", name: "電視", rect: [5, 2, 3, 2], interact: [6, 4] },
         { id: "bookshelf", name: "書櫃", rect: [12, 2, 3, 2], interact: [13, 4] },
         { id: "turntable", name: "黑膠唱機", rect: [16, 2, 3, 2], interact: [16, 4] },
         { id: "sofa", name: "梳化", rect: [7, 6, 6, 2], interact: [10, 8] },
-        { id: "table", name: "木枱蛋糕", rect: [8, 10, 4, 2], interact: [10, 9] },
+        cakeTable,
+        diningTable,
         { id: "gacha", name: "扭蛋機", rect: [17, 7, 2, 2], interact: [16, 8] },
         { id: "plantL", name: "左邊盆栽", rect: [1, 12, 1, 2], interact: [2, 12] },
         { id: "plantR", name: "右邊盆栽", rect: [18, 12, 1, 2], interact: [17, 12] },
@@ -3226,20 +2894,14 @@
         { id: "roadGate", name: "敬請期待閘口", rect: [8, 11, 4, 2], interact: [9, 10] }
       ];
 
-      function detectActiveFestival() {
-        if (festivalMode !== "auto") return festivalMode;
-        const now = new Date();
+      function detectActiveFestival(now) {
         const year = now.getFullYear();
-        const table = HK_FESTIVALS[year] || HK_FESTIVALS[2026];
-        const todayMs = new Date(year, now.getMonth(), now.getDate()).getTime();
-        const DAY_MS = 86400000;
-
-        for (const key of ["cny", "easter", "midAutumn", "xmas"]) {
-          const [y, m, d] = table[key].split("-").map(Number);
-          const festMs = new Date(y, m - 1, d).getTime();
-          const diffDays = Math.round((festMs - todayMs) / DAY_MS);
-          if (diffDays >= 0 && diffDays <= 30) {
-            return key;
+        const today = Date.UTC(year, now.getMonth(), now.getDate());
+        for (const calendar of [HK_FESTIVALS[year], HK_FESTIVALS[year + 1]]) {
+          if (!calendar) continue;
+          for (const [festival, date] of Object.entries(calendar)) {
+            const days = (Date.parse(date) - today) / 86400000;
+            if (days >= 0 && days <= 30) return festival;
           }
         }
         return "normal";
@@ -3339,10 +3001,11 @@
         player.dir = "down";
         const btn = document.getElementById("standUpBtn");
         if (btn) btn.classList.add("is-visible");
-        showDialogue("🛋️ 軟綿綿梳化", "坐低休息一陣～ 點擊任何地板、傢俬或右下角「企起身」就可以隨時起身！");
+        showDialogue("sofa");
       }
 
-      function showDialogue(title, text) {
+      function showDialogue(key) {
+        const { title, text } = dialogues[key];
         const box = document.getElementById("pixelDialogue");
         const t = document.getElementById("dlgTitle");
         const b = document.getElementById("dlgText");
@@ -3390,13 +3053,13 @@
         SoundEngine.playTone(587.33, 0.12, "triangle", 0.06);
         switch (objId) {
           case "fridge":
-            showDialogue("🧊 復古雪櫃", "打開雪櫃發現入面塞滿咗 Bailey 最鍾意嘅凍檸茶、珍珠奶茶同生日布甸！");
+            showDialogue("fridge");
             break;
           case "tv":
             openPolaroidModal();
             break;
           case "bookshelf":
-            openWrappedModal();
+            openModal("modalWrapped");
             break;
           case "turntable":
             openTurntableModal();
@@ -3404,15 +3067,18 @@
           case "sofa":
             sitOnSofa();
             break;
-          case "table":
+          case "diningTable":
+            window.location.assign(dseNoteUrl);
+            break;
+          case "cake":
             openTableCakeModal();
             break;
           case "gacha":
-            openGachaModal();
+            openModal("modalGacha");
             break;
           case "plantL":
           case "plantR":
-            showDialogue("🌿 客廳小盆栽", "綠油油嘅小盆栽精神爽利，好似為你今日生日打氣咁！");
+            showDialogue("plant");
             break;
           case "door":
             switchScene("yard");
@@ -3424,16 +3090,22 @@
             openMailboxModal();
             break;
           case "treeL":
-            showDialogue("🌳 庭院大樹", "晚風吹過樹葉沙沙作響，螢火蟲喺樹梢旁邊飛嚟飛去～");
+            showDialogue("tree");
             break;
           case "flowersL":
           case "flowersR":
-            showDialogue("🌸 庭院花圃", "夜色下依然開得燦爛嘅小花，祝你每一日都充滿色彩！");
+            showDialogue("flowers");
             break;
           case "roadGate":
-            showDialogue("🚧 馬路閘口「敬請期待」", "前方通往更廣闊嘅冒險地圖正在施工中——敬請期待下一個章節！");
+            showDialogue("roadGate");
             break;
         }
+      }
+
+      function objectAt(tx, ty) {
+        return getObjects().find(({ rect: [x, y, width, height] }) =>
+          tx >= x && tx < x + width && ty >= y && ty < y + height
+        );
       }
 
       function handleCanvasTap(clientX, clientY) {
@@ -3451,11 +3123,7 @@
         closeDialogue();
 
         // Check if tapped on an interactive object
-        const objs = getObjects();
-        const hitObj = objs.find(o => {
-          const [ox, oy, ow, oh] = o.rect;
-          return tx >= ox && tx < ox + ow && ty >= oy && ty < oy + oh;
-        });
+        const hitObj = objectAt(tx, ty);
 
         if (hitObj) {
           const [ix, iy] = hitObj.interact;
@@ -3474,7 +3142,16 @@
         player.path = computeAStar(player.tx, player.ty, tx, ty);
       }
 
-      function movePlayerStep(dx, dy) {
+      const padDirections = {
+        left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1]
+      };
+      let heldDirection = null;
+
+      function stopPadMovement() {
+        heldDirection = null;
+      }
+
+      function movePlayerStep(dx, dy, fromPad = false) {
         if (player.sitting) standUpFromSofa();
         closeDialogue();
         player.pendingAction = null;
@@ -3487,11 +3164,20 @@
 
         if (isWalkable(nx, ny)) {
           player.path = [[nx, ny]];
+        } else if (fromPad) {
+          player.path = [];
+          stopPadMovement();
+        } else if (objectAt(nx, ny) === diningTable) {
+          player.path = [];
+          triggerObjectInteraction(diningTable.id);
         }
       }
 
-      function updateSimulation(dt) {
+      function updateSimulation(dt, activeFest) {
         const speed = 64 * (dt / 1000);
+        if (heldDirection && player.path.length === 0) {
+          movePlayerStep(...heldDirection, true);
+        }
         if (player.path.length > 0) {
           const [nextTx, nextTy] = player.path[0];
           const targetX = nextTx * TILE + 8;
@@ -3534,7 +3220,6 @@
         }
 
         // Update ambient particles (fireflies / snow)
-        const activeFest = detectActiveFestival();
         if (particles.length < 22) {
           particles.push({
             x: Math.random() * 320,
@@ -3556,435 +3241,744 @@
       }
 
       /* ---------------- PIXEL ART RENDERER ---------------- */
-      function drawLivingRoom(fest) {
-        // Wood plank floor
-        for (let y = 3; y < ROWS; y++) {
-          for (let x = 0; x < COLS; x++) {
-            ctx.fillStyle = (x + y) % 2 === 0 ? "#c99768" : "#b88354";
-            ctx.fillRect(x * TILE, y * TILE, TILE, TILE);
-            ctx.fillStyle = "rgba(92, 58, 30, 0.22)";
-            ctx.fillRect(x * TILE, y * TILE + 15, TILE, 1);
-          }
-        }
+      // All coordinates use the canvas's native pixel grid, including curved edges.
+      function pixel(g, x, y, w, h, color) {
+        g.fillStyle = color;
+        g.fillRect(x, y, w, h);
+      }
 
-        // Cream walls & trim
-        ctx.fillStyle = "#efe1c6";
-        ctx.fillRect(0, 0, 320, 48);
-        ctx.fillStyle = "#d6be96";
-        ctx.fillRect(0, 44, 320, 4);
-        ctx.fillStyle = "#8c6239";
-        ctx.fillRect(0, 0, 320, 6);
-
-        // Center Night Window with flower vase
-        ctx.fillStyle = "#6b4423";
-        ctx.fillRect(134, 8, 52, 30);
-        ctx.fillStyle = "#131b38";
-        ctx.fillRect(137, 11, 46, 24);
-        ctx.fillStyle = "#f3d57a";
-        ctx.fillRect(144, 15, 2, 2);
-        ctx.fillRect(171, 18, 2, 2);
-        ctx.fillRect(159, 10, 2, 26);
-        ctx.fillRect(136, 22, 48, 2);
-        // Windowsill vase
-        ctx.fillStyle = "#d4af37";
-        ctx.fillRect(157, 32, 6, 6);
-        ctx.fillStyle = "#f472b6";
-        ctx.fillRect(156, 28, 3, 3);
-        ctx.fillStyle = "#fbbf24";
-        ctx.fillRect(161, 29, 3, 3);
-
-        // Soft Woven Center Rug
-        ctx.fillStyle = "#f5ebe0";
-        ctx.fillRect(96, 92, 128, 96);
-        ctx.strokeStyle = "#d4af37";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(99, 95, 122, 90);
-
-        // Fridge (Top-Left)
-        ctx.fillStyle = "#e2e8f0";
-        ctx.fillRect(18, 22, 28, 40);
-        ctx.fillStyle = "#cbd5e1";
-        ctx.fillRect(18, 40, 28, 2);
-        ctx.fillStyle = "#64748b";
-        ctx.fillRect(41, 30, 2, 7);
-        ctx.fillRect(41, 45, 2, 9);
-
-        // Retro TV on Stand (Top-Center-Left)
-        ctx.fillStyle = "#7c4d2b";
-        ctx.fillRect(82, 44, 44, 16);
-        ctx.fillStyle = "#334155";
-        ctx.fillRect(88, 24, 32, 20);
-        ctx.fillStyle = "#38bdf8";
-        ctx.fillRect(91, 27, 26, 14);
-        ctx.fillStyle = "#f3d57a";
-        ctx.fillRect(96, 31, 6, 6);
-
-        // Bookshelf (Top-Center-Right)
-        ctx.fillStyle = "#7c4d2b";
-        ctx.fillRect(194, 20, 44, 42);
-        ctx.fillStyle = "#5c361c";
-        ctx.fillRect(197, 23, 38, 11);
-        ctx.fillRect(197, 37, 38, 11);
-        const bookColors = ["#ef4444", "#3b82f6", "#f59e0b", "#10b981", "#a855f7"];
-        for (let i = 0; i < 6; i++) {
-          ctx.fillStyle = bookColors[i % bookColors.length];
-          ctx.fillRect(199 + i * 6, 25, 4, 9);
-          ctx.fillStyle = bookColors[(i + 2) % bookColors.length];
-          ctx.fillRect(199 + i * 6, 39, 4, 9);
-        }
-
-        // Vinyl Turntable (Top-Right)
-        ctx.fillStyle = "#8c5832";
-        ctx.fillRect(256, 38, 42, 22);
-        ctx.fillStyle = "#1e293b";
-        ctx.fillRect(262, 28, 30, 10);
-        ctx.fillStyle = "#0f172a";
-        ctx.fillRect(266, 26, 16, 4);
-        ctx.fillStyle = "#f43f5e";
-        ctx.fillRect(272, 27, 4, 2);
-
-        // Sofa (Center)
-        ctx.fillStyle = "#3b5998";
-        ctx.fillRect(112, 96, 96, 28);
-        ctx.fillStyle = "#294073";
-        ctx.fillRect(112, 96, 96, 9);
-        ctx.fillRect(112, 96, 10, 28);
-        ctx.fillRect(198, 96, 10, 28);
-        // Gold throw pillows
-        ctx.fillStyle = "#f3d57a";
-        ctx.fillRect(126, 106, 10, 10);
-        ctx.fillRect(184, 106, 10, 10);
-
-        // Table with Birthday Cake (Center-Bottom)
-        ctx.fillStyle = "#8c5832";
-        ctx.fillRect(130, 160, 60, 28);
-        ctx.fillStyle = "#a86b3e";
-        ctx.fillRect(132, 160, 56, 20);
-        // Mini Pixel Birthday Cake
-        ctx.fillStyle = "#fbf7ef";
-        ctx.fillRect(150, 162, 20, 11);
-        ctx.fillStyle = "#ff7b7b";
-        ctx.fillRect(150, 166, 20, 3);
-        ctx.fillStyle = "#f59e0b";
-        ctx.fillRect(154, 158, 2, 3);
-        ctx.fillRect(159, 158, 2, 3);
-        ctx.fillRect(164, 158, 2, 3);
-
-        // Gacha Machine (Mid-Right)
-        ctx.fillStyle = "#ff7b7b";
-        ctx.fillRect(274, 126, 28, 16);
-        ctx.fillStyle = "#bae6fd";
-        ctx.fillRect(276, 110, 24, 16);
-        ctx.fillStyle = "#fde047";
-        ctx.fillRect(280, 116, 5, 5);
-        ctx.fillStyle = "#f472b6";
-        ctx.fillRect(288, 114, 5, 5);
-        ctx.fillStyle = "#60a5fa";
-        ctx.fillRect(284, 120, 5, 5);
-
-        // Left & Right Potted Plants
-        [[18, 194], [290, 194]].forEach(([px, py]) => {
-          ctx.fillStyle = "#b45309";
-          ctx.fillRect(px, py + 12, 12, 10);
-          ctx.fillStyle = "#16a34a";
-          ctx.fillRect(px - 2, py + 2, 16, 10);
-          ctx.fillStyle = "#4ade80";
-          ctx.fillRect(px + 2, py - 2, 8, 6);
-        });
-
-        // Bottom Front Door & Welcome Mat
-        ctx.fillStyle = "#d97706";
-        ctx.fillRect(142, 214, 36, 12);
-        ctx.fillStyle = "#5c361c";
-        ctx.fillRect(144, 226, 32, 14);
-        ctx.fillStyle = "#f3d57a";
-        ctx.fillRect(170, 232, 3, 3);
-
-        // Festival Decorations (Indoors)
-        if (fest === "cny") {
-          // Red Lanterns & Fai Chun
-          [[66, 10], [244, 10]].forEach(([lx, ly]) => {
-            ctx.fillStyle = "#dc2626";
-            ctx.fillRect(lx, ly, 12, 14);
-            ctx.fillStyle = "#facc15";
-            ctx.fillRect(lx + 2, ly - 2, 8, 2);
-            ctx.fillRect(lx + 5, ly + 14, 2, 6);
-          });
-          // Diamond Fai Chun
-          ctx.fillStyle = "#dc2626";
-          ctx.fillRect(122, 14, 10, 10);
-          ctx.fillRect(188, 14, 10, 10);
-          ctx.fillStyle = "#facc15";
-          ctx.fillRect(125, 17, 4, 4);
-          ctx.fillRect(191, 17, 4, 4);
-          // Candy Box on Table
-          ctx.fillStyle = "#dc2626";
-          ctx.fillRect(135, 164, 10, 8);
-          ctx.fillStyle = "#facc15";
-          ctx.fillRect(138, 166, 4, 4);
-        } else if (fest === "easter") {
-          // Pastel Bunting & Easter Eggs
-          const pastel = ["#f9a8d4", "#fde047", "#93c5fd", "#86efac"];
-          for (let i = 0; i < 14; i++) {
-            ctx.fillStyle = pastel[i % pastel.length];
-            ctx.fillRect(48 + i * 16, 8 + (i % 2) * 3, 8, 6);
-          }
-          ctx.fillStyle = "#f472b6";
-          ctx.fillRect(102, 174, 6, 8);
-          ctx.fillStyle = "#60a5fa";
-          ctx.fillRect(212, 174, 6, 8);
-        } else if (fest === "midAutumn") {
-          // Paper Lanterns & Mooncakes on Table
-          [[72, 10], [238, 10]].forEach(([lx, ly]) => {
-            ctx.fillStyle = "#f59e0b";
-            ctx.fillRect(lx, ly, 12, 14);
-            ctx.fillStyle = "#ef4444";
-            ctx.fillRect(lx + 3, ly + 3, 6, 8);
-          });
-          ctx.fillStyle = "#d97706";
-          ctx.fillRect(135, 165, 9, 6);
-          ctx.fillStyle = "#84cc16";
-          ctx.fillRect(175, 164, 8, 8);
-        } else if (fest === "xmas") {
-          // Pixel Christmas Tree with Star Topper & Wall Stockings
-          ctx.fillStyle = "#15803d";
-          ctx.fillRect(54, 46, 22, 10);
-          ctx.fillRect(57, 36, 16, 10);
-          ctx.fillRect(61, 26, 8, 10);
-          ctx.fillStyle = "#facc15";
-          ctx.fillRect(63, 21, 4, 4);
-          ctx.fillStyle = "#ef4444";
-          ctx.fillRect(59, 42, 3, 3);
-          ctx.fillRect(69, 49, 3, 3);
-          // Stockings
-          ctx.fillStyle = "#dc2626";
-          ctx.fillRect(122, 26, 6, 10);
-          ctx.fillRect(192, 26, 6, 10);
+      function oval(g, x, y, rx, ry, color) {
+        for (let dy = -ry; dy <= ry; dy++) {
+          const half = Math.round(rx * Math.sqrt(1 - (dy / (ry + 0.25)) ** 2));
+          pixel(g, x - half, y + dy, half * 2 + 1, 1, color);
         }
       }
 
-      function drawFrontYard(fest) {
-        // Starry Night Sky
-        const skyGrad = ctx.createLinearGradient(0, 0, 0, 64);
-        skyGrad.addColorStop(0, "#131b38");
-        skyGrad.addColorStop(1, "#24345e");
-        ctx.fillStyle = skyGrad;
-        ctx.fillRect(0, 0, 320, 64);
-
-        // Stars in sky
-        ctx.fillStyle = "#faeec4";
-        [[24,10],[68,16],[115,8],[215,12],[275,18],[298,9]].forEach(([sx, sy]) => {
-          ctx.fillRect(sx, sy, 2, 2);
-        });
-
-        // Mid-Autumn Oversized Golden Moon
-        if (fest === "midAutumn") {
-          ctx.fillStyle = "rgba(250, 204, 21, 0.25)";
-          ctx.beginPath();
-          ctx.arc(262, 24, 22, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = "#fde047";
-          ctx.beginPath();
-          ctx.arc(262, 24, 15, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // House Exterior Facade at Top
-        ctx.fillStyle = "#334155";
-        ctx.fillRect(48, 4, 224, 14);
-        ctx.fillStyle = "#efe1c6";
-        ctx.fillRect(56, 18, 208, 30);
-        // Warm Lit Windows
-        [[76, 24], [216, 24]].forEach(([wx, wy]) => {
-          ctx.fillStyle = "#fde047";
-          ctx.fillRect(wx, wy, 28, 16);
-          ctx.fillStyle = "#78350f";
-          ctx.fillRect(wx + 13, wy, 2, 16);
-          ctx.fillRect(wx, wy + 7, 28, 2);
-        });
-        // Front Return Door
-        ctx.fillStyle = "#7c4d2b";
-        ctx.fillRect(144, 20, 32, 28);
-        ctx.fillStyle = "#f3d57a";
-        ctx.fillRect(170, 34, 3, 3);
-        if (fest === "xmas") {
-          // Red-bow Door Wreath
-          ctx.fillStyle = "#16a34a";
-          ctx.fillRect(156, 25, 8, 8);
-          ctx.fillStyle = "#ef4444";
-          ctx.fillRect(158, 24, 4, 3);
-        }
-
-        // Lush Grass Lawn
-        ctx.fillStyle = "#2d5a3c";
-        ctx.fillRect(0, 48, 320, 128);
-        ctx.fillStyle = "#366b47";
-        for (let y = 48; y < 176; y += 16) {
-          for (let x = 0; x < 320; x += 32) {
-            ctx.fillRect(x + ((y / 16) % 2) * 16, y, 16, 16);
-          }
-        }
-
-        // Stone Garden Pathway
-        ctx.fillStyle = "#cbd5e1";
-        ctx.fillRect(142, 48, 36, 128);
-        ctx.fillStyle = "#94a3b8";
-        for (let py = 54; py < 172; py += 14) {
-          ctx.fillRect(145, py, 14, 10);
-          ctx.fillRect(161, py + 4, 14, 10);
-        }
-
-        // Swaying Multi-Layered Pixel Tree (Left)
-        const sway = Math.sin(Date.now() * 0.002) * 1.5;
-        ctx.fillStyle = "#5c361c";
-        ctx.fillRect(42, 92, 10, 18);
-        ctx.fillStyle = "#15803d";
-        ctx.fillRect(28 + sway, 72, 38, 22);
-        ctx.fillStyle = "#22c55e";
-        ctx.fillRect(34 + sway, 62, 26, 16);
-
-        // Blooming Flowerbeds (Left & Right)
-        [[48, 128], [224, 128]].forEach(([fx, fy]) => {
-          ctx.fillStyle = "#78350f";
-          ctx.fillRect(fx, fy, 32, 24);
-          ctx.fillStyle = "#16a34a";
-          ctx.fillRect(fx + 2, fy + 2, 28, 20);
-          const fCols = ["#f472b6", "#facc15", "#60a5fa", "#fb7185"];
-          for (let i = 0; i < 6; i++) {
-            ctx.fillStyle = fCols[i % fCols.length];
-            ctx.fillRect(fx + 5 + (i % 3) * 9, fy + 5 + Math.floor(i / 3) * 9, 4, 4);
-          }
-        });
-
-        // Mailbox (Mid-Right beside path) + Bouncing Envelope Icon
-        ctx.fillStyle = "#475569";
-        ctx.fillRect(216, 94, 4, 16);
-        ctx.fillStyle = "#ef4444";
-        ctx.fillRect(208, 82, 20, 13);
-        ctx.fillStyle = "#facc15";
-        ctx.fillRect(224, 80, 3, 7);
-        const bounce = Math.sin(Date.now() * 0.006) * 3;
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(211, 66 + bounce, 14, 10);
-        ctx.strokeStyle = "#ef4444";
-        ctx.lineWidth = 1;
-        ctx.strokeRect(211, 66 + bounce, 14, 10);
-
-        // Festival Decorations (Outdoors)
-        if (fest === "cny") {
-          // Peach Blossom Tree & Tangerine Pots
-          ctx.fillStyle = "#f472b6";
-          ctx.fillRect(262, 62, 28, 22);
-          ctx.fillStyle = "#5c361c";
-          ctx.fillRect(274, 84, 5, 14);
-          // Tangerine pots by door
-          [[130, 38], [182, 38]].forEach(([tx, ty]) => {
-            ctx.fillStyle = "#16a34a";
-            ctx.fillRect(tx, ty, 10, 10);
-            ctx.fillStyle = "#f97316";
-            ctx.fillRect(tx + 2, ty + 2, 3, 3);
-            ctx.fillRect(tx + 6, ty + 5, 3, 3);
-          });
-        } else if (fest === "easter") {
-          // Hopping Pixel Easter Bunny + Eggs
-          const hop = Math.abs(Math.sin(Date.now() * 0.005)) * 5;
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(96, 118 - hop, 10, 12);
-          ctx.fillRect(97, 111 - hop, 3, 7);
-          ctx.fillRect(102, 111 - hop, 3, 7);
-          ctx.fillStyle = "#f472b6";
-          ctx.fillRect(99, 121 - hop, 2, 2);
-        } else if (fest === "midAutumn") {
-          // Jade Rabbit (玉兔) in Garden
-          ctx.fillStyle = "#fefce8";
-          ctx.fillRect(94, 120, 12, 10);
-          ctx.fillRect(95, 113, 3, 7);
-          ctx.fillRect(100, 113, 3, 7);
-        } else if (fest === "xmas") {
-          // Outdoor Snowman
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(92, 116, 16, 14);
-          ctx.fillRect(95, 106, 10, 10);
-          ctx.fillStyle = "#f97316";
-          ctx.fillRect(99, 110, 4, 2);
-          ctx.fillStyle = "#dc2626";
-          ctx.fillRect(94, 115, 12, 3);
-        }
-
-        // Bottom Strip: Sidewalk Curb, Red-Brick Wall, Striped Barrier Gate & Asphalt Road
-        ctx.fillStyle = "#94a3b8";
-        ctx.fillRect(0, 176, 320, 10);
-        // Red-brick perimeter wall left & right
-        ctx.fillStyle = "#991b1b";
-        ctx.fillRect(0, 172, 128, 16);
-        ctx.fillRect(192, 172, 128, 16);
-
-        // Yellow-and-black striped barrier gate
-        for (let gx = 128; gx < 192; gx += 8) {
-          ctx.fillStyle = ((gx / 8) % 2 === 0) ? "#facc15" : "#18181b";
-          ctx.fillRect(gx, 176, 8, 8);
-        }
-
-        // Signboard reading 「敬請期待」
-        ctx.fillStyle = "#1e293b";
-        ctx.fillRect(130, 158, 60, 16);
-        ctx.strokeStyle = "#f3d57a";
-        ctx.lineWidth = 1;
-        ctx.strokeRect(130, 158, 60, 16);
-        ctx.fillStyle = "#f3d57a";
-        ctx.font = "bold 9px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("敬請期待", 160, 169);
-
-        // Dark Pixel Asphalt Road with Yellow Dashed Lane Lines
-        ctx.fillStyle = "#1e293b";
-        ctx.fillRect(0, 188, 320, 52);
-        ctx.fillStyle = "#facc15";
-        for (let rx = 10; rx < 320; rx += 32) {
-          ctx.fillRect(rx, 212, 18, 3);
+      function diamond(g, x, y, radius, color) {
+        for (let dy = -radius; dy <= radius; dy++) {
+          const half = radius - Math.abs(dy);
+          pixel(g, x - half, y + dy, 2 * half + 1, 1, color);
         }
       }
 
-      function drawPlayer() {
-        const px = Math.round(player.x);
-        const py = Math.round(player.y);
-        const bob = player.path.length > 0 ? (player.frame % 2 === 0 ? -1 : 1) : 0;
+      function panel(g, x, y, w, h, edge, fill, light) {
+        pixel(g, x + 2, y, w - 4, h, edge);
+        pixel(g, x, y + 2, w, h - 4, edge);
+        pixel(g, x + 2, y + 2, w - 4, h - 4, fill);
+        pixel(g, x + 3, y + 1, w - 6, 1, light);
+        pixel(g, x + 1, y + 3, 1, h - 6, light);
+      }
 
-        // Shadow
-        ctx.fillStyle = "rgba(0,0,0,0.3)";
-        ctx.fillRect(px - 6, py + 4, 12, 4);
+      // Fixed seeds keep the planks, grass and masonry identical on each visit.
+      function textureRandom(seed) {
+        return limit => {
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          return Math.floor(seed / 4294967296 * limit);
+        };
+      }
 
-        // Legs
-        ctx.fillStyle = "#1e293b";
-        if (player.sitting) {
-          ctx.fillRect(px - 5, py + 1, 4, 5);
-          ctx.fillRect(px + 1, py + 1, 4, 5);
+      function bloom(g, x, y, color, center) {
+        pixel(g, x - 1, y - 2, 3, 5, color);
+        pixel(g, x - 2, y - 1, 5, 3, color);
+        pixel(g, x, y, 1, 1, center);
+      }
+
+      function pottedPlant(g, x, base) {
+        oval(g, x + 2, base, 10, 2, '#925f5f');
+        pixel(g, x - 1, base - 22, 2, 18, '#305754');
+        for (const [dx, dy, side] of [[0,-20,1],[-4,-16,-1],[4,-13,1],[-5,-10,-1]]) {
+          oval(g, x + dx, base + dy, 5, 3, '#296963');
+          pixel(g, x + dx - 3, base + dy - 2, 5, 2, '#59a578');
+          pixel(g, x + dx + side * 3, base + dy - 3, 2, 2, '#8bc286');
+        }
+        panel(g, x - 7, base - 9, 14, 10, '#743f48', '#cc6c57', '#ffa56d');
+        pixel(g, x - 8, base - 10, 16, 3, '#ea9165');
+        pixel(g, x - 4, base - 4, 8, 1, '#ffe2ae');
+      }
+
+      function garland(g, x, y, width, lights) {
+        const colors = ['#e67f82', '#edaf66', '#74bfb2', '#bd94b7'];
+        for (let i = 0; i < width; i++) {
+          const drop = Math.round(6 * Math.sin(i * Math.PI / width));
+          pixel(g, x + i, y + drop, 1, 1, '#744c58');
+          if (i % 12 !== 6) continue;
+          const color = colors[Math.floor(i / 12) % colors.length];
+          if (lights) {
+            pixel(g, x + i, y + drop + 1, 1, 2, '#764c61');
+            oval(g, x + i, y + drop + 4, 2, 2, color);
+            pixel(g, x + i - 1, y + drop + 3, 2, 2, '#fff2bd');
+          } else {
+            for (let k = 0; k < 3; k++)
+              pixel(g, x + i - 2 + k, y + drop + k + 1, 5 - 2 * k, 1, color);
+          }
+        }
+      }
+
+      function drawDiningTable(g) {
+        const [col, row, columns] = diningTable.rect;
+        const width = columns * TILE;
+        g.save();
+        g.translate(col * TILE, row * TILE);
+        const rect = (x, y, w, h, color) => pixel(g, x, y, w, h, color);
+
+        oval(g, width / 2, 29, 45, 3, 'rgba(71, 45, 54, 0.38)');
+        for (const x of [5, width - 11]) {
+          rect(x, 19, 6, 12, '#673e41');
+          rect(x + 1, 21, 3, 9, '#ab6648');
+          rect(x, 25, 6, 2, '#81473f');
+        }
+        panel(g, 2, 15, width - 4, 10, '#683f41', '#99563e', '#c97d4e');
+        panel(g, 0, 0, width, 22, '#754444', '#d58a51', '#ffcf87');
+        for (const y of [7, 14]) {
+          rect(2, y, width - 4, 1, '#ba7047');
+          rect(2, y + 1, width - 4, 1, '#e7a262');
+        }
+        for (const [x, y, length] of [[5, 4, 17], [22, 12, 12], [6, 17, 8], [69, 5, 10], [73, 18, 18]]) {
+          rect(x, y, length, 1, '#bc6e45');
+        }
+
+        // Place settings, woven runner and a pencil beside the open notes.
+        for (const x of [15, 81]) {
+          oval(g, x, 12, 7, 5, '#95544a');
+          oval(g, x, 11, 7, 5, '#fff0c8');
+          oval(g, x, 11, 5, 3, '#91bcb1');
+          oval(g, x, 11, 4, 2, '#ffe9bb');
+          rect(x - 10, 8, 1, 8, '#fff1cf');
+          rect(x + 9, 8, 1, 8, '#fff1cf');
+          rect(x + 8, 8, 1, 4, '#fff1cf');
+        }
+        rect(29, 1, 38, 22, '#397471');
+        for (const x of [31, 64]) rect(x, 1, 1, 22, '#f0c78c');
+        for (let x = 30; x < 67; x += 3) rect(x, 23, 1, 2, '#ffe2b0');
+        rect(33, 5, 28, 14, '#6b404b');
+        rect(34, 4, 12, 13, '#ffe2b3');
+        rect(47, 4, 13, 13, '#fff2cf');
+        rect(46, 5, 1, 13, '#cda07c');
+        rect(56, 14, 2, 6, '#d25157');
+        rect(49, 7, 9, 1, '#db8470');
+        for (const y of [10, 12, 14]) rect(49, y, y === 14 ? 5 : 9, 1, '#8f9ba2');
+        rect(62, 6, 1, 10, '#ffc45d');
+        rect(62, 5, 1, 2, '#ed8772');
+        rect(62, 16, 1, 1, '#563f4a');
+        const title = ['##..###.###', '#.#.#...#..', '#.#.###.##.', '#.#...#.#..', '##..###.###'];
+        title.forEach((line, y) => {
+          for (let x = 0; x < line.length; x++) {
+            if (line[x] === '#') rect(35 + x, 8 + y, 1, 1, '#67414c');
+          }
+        });
+        g.restore();
+      }
+
+      function drawLivingRoom(g, fest) {
+        const rect = (x,y,w,h,c) => pixel(g,x,y,w,h,c);
+        const rand = textureRandom(17);
+        const boards = ['#d69a75','#dda57c','#e6af83','#d99e7a','#e2a27a'];
+        for (let row = 0; row < 18; row++) {
+          const y = 46 + row * 11;
+          for (let x = -(row % 3) * 17; x < 320; x += 52) {
+            rect(x, y, 52, 11, '#af7770');
+            rect(x + 1, y, 50, 10, boards[rand(boards.length)]);
+            rect(x + 2, y, 49, 1, '#eab891');
+            const knot = x + 7 + rand(20);
+            rect(knot, y + 5, 9 + rand(12), 1, '#ce916e');
+            rect(knot + 5, y + 6, 5, 1, '#ce916e');
+            rect(x + 4 + rand(13), y + 8, 6, 1, '#edba92');
+          }
+        }
+        rect(0,0,320,45,'#f6d9ac');
+        for (let x = 0; x < 320; x += 9) {
+          rect(x,3,2,39,'#efd0a8');
+          for (let y = 9; y < 40; y += 12) diamond(g,x+4,y+(x%2)*5,1,'#e6bd9a');
+        }
+        rect(0,0,320,4,'#76515a');
+        rect(0,4,320,2,'#b47d72');
+        rect(0,42,320,3,'#976559');
+        rect(0,43,320,1,'#ffdfa0');
+        rect(0,45,320,4,'#b38375');
+        garland(g,2,5,127,false);
+        garland(g,191,5,128,false);
+
+        // Casement window with a hillside skyline and tied-back curtains.
+        panel(g,131,5,58,35,'#785359','#b77564','#ffc18f');
+        rect(135,8,50,26,'#44547b');
+        rect(135,19,50,15,'#82769c');
+        for (let x=135; x<185; x+=3) {
+          const h = 3 + rand(9);
+          rect(x,34-h,3,h,'#47566e');
+          if (h>7) rect(x+1,34-h+3,1,2,'#ffd79c');
+        }
+        oval(g,173,13,3,3,'#ffe8b4');
+        rect(145,12,1,1,'#fff0ca');
+        rect(159,8,2,26,'#d9a27c');
+        rect(135,21,49,1,'#d9a27c');
+        for (let k=0;k<2;k++) {
+          const x=133+k*43;
+          rect(x,7,10,4,'#e39a91');
+          for (let y=11;y<22;y++) {
+            const width = 8-Math.floor((y-11)/2);
+            rect(k ? x+10-width : x,y,width,1,'#cc787e');
+          }
+          rect(k ? x+6 : x,22,4,2,'#ffe3a5');
+          rect(k ? x+5 : x,24,5,8,'#da8782');
+        }
+        rect(129,35,62,3,'#ffe0a6');
+        rect(132,38,56,2,'#9a6862');
+
+        // Kilim rug with knotted fringe and stepped floral medallions.
+        rect(87,86,146,103,'#ad766e');
+        for (let x=89;x<233;x+=4) {
+          rect(x,82,2,5,'#ffe0a8');
+          rect(x,188,2,5,'#ffe0a8');
+        }
+        rect(86,86,148,103,'#85525e');
+        rect(88,88,144,99,'#da897b');
+        rect(91,91,138,93,'#f4bf8c');
+        rect(94,94,132,87,'#357475');
+        rect(97,97,126,81,'#4d8b85');
+        for (let x=100;x<224;x+=10)
+          for (const y of [92,182]) diamond(g,x,y,2,'#ae625f');
+        for (let y=101;y<180;y+=10)
+          for (const x of [91,229]) diamond(g,x,y,2,'#fff0b6');
+        for (let x=106;x<223;x+=18) {
+          for (let y=105;y<178;y+=16) {
+            diamond(g,x,y,4,'#397b78');
+            diamond(g,x,y,1,'#79a59a');
+          }
+        }
+        for (const x of [119,160,201]) {
+          diamond(g,x,143,15,'#367472');
+          diamond(g,x,143,11,'#e9ad82');
+          diamond(g,x,143,8,'#bc706b');
+          diamond(g,x,143,4,'#f6ce8f');
+          diamond(g,x,143,1,'#638a80');
+        }
+
+        // Mint enamel fridge, handles, magnets and a pinned snapshot.
+        oval(g,34,62,17,3,'#a77969');
+        panel(g,17,20,30,43,'#4f6761','#91c2a9','#d5edd0');
+        panel(g,19,22,26,17,'#649b8b','#a9d8b9','#e1f6d5');
+        panel(g,19,40,26,20,'#659b8b','#9ccdb2','#c9e6c5');
+        rect(21,42,2,15,'#b9e1c1');
+        for (const y of [31,43]) {
+          rect(40,y,3,7,'#567d76');
+          rect(40,y,2,5,'#fff1c7');
+        }
+        rect(24,27,8,9,'#fff2d3');
+        rect(25,29,6,4,'#91b9bd');
+        rect(26,31,4,2,'#d9928c');
+        rect(27,26,2,2,'#d75f68');
+        bloom(g,31,47,'#f2b384','#965c64');
+
+        // Walnut TV console and a teal CRT displaying a small sunset.
+        panel(g,80,44,48,15,'#704b4d','#b77759','#f2b57c');
+        rect(83,58,4,4,'#694a4c'); rect(121,58,4,4,'#694a4c');
+        rect(84,48,19,8,'#775251'); rect(106,48,18,8,'#996452');
+        rect(87,51,12,2,'#6ba29a'); rect(112,50,6,1,'#ffe1a4');
+        panel(g,84,22,39,24,'#4d5556','#729c94','#b7d5b4');
+        panel(g,87,25,27,17,'#425765','#8c89ac','#a6b5c0');
+        rect(90,30,21,8,'#eaa184'); oval(g,104,32,3,3,'#ffdb99');
+        for (let x=90;x<111;x++) {
+          const hill=2+Math.round(2*Math.sin((x-89)*0.32));
+          rect(x,39-hill,1,hill,'#52667a');
+        }
+        for (const y of [28,34]) oval(g,118,y,2,2,'#f1c587');
+        for (let x=116;x<121;x+=2) rect(x,39,1,3,'#456c6a');
+
+        // Two rows of books with stamped spines.
+        panel(g,193,17,46,44,'#724d4d','#b0785d','#f0b47e');
+        const spines=['#69a69a','#e59a76','#e7bc77','#9793b4','#cb7780','#7f9fb5'];
+        for (const floor of [36,53]) {
+          rect(197,floor-14,38,14,'#654c50');
+          for (let x=199;x<232;) {
+            const w=3+rand(3), h=8+rand(6);
+            rect(x,floor-h,w,h,spines[rand(spines.length)]);
+            rect(x+1,floor-h+2,w-2,1,'#ffe0a3');
+            rect(x+1,floor-3,w-2,1,'#ffc897');
+            x+=w+1;
+          }
+          rect(195,floor,42,2,'#e3a67b');
+        }
+        rect(196,59,3,3,'#79504e'); rect(233,59,3,3,'#79504e');
+
+        // Record, hinged lid, brass tonearm and slatted speaker cabinet.
+        panel(g,257,35,45,25,'#67494c','#a87057','#edaf76');
+        panel(g,260,39,38,15,'#795453','#b18768','#da9b71');
+        for (let x=263;x<295;x+=3) rect(x,42,1,9,'#865f55');
+        rect(261,59,3,3,'#76544f'); rect(295,59,3,3,'#76544f');
+        panel(g,260,22,37,14,'#6f5958','#ca9a86','#ffd29b');
+        panel(g,259,29,40,9,'#564e55','#ba8870','#e0ab86');
+        oval(g,274,33,10,3,'#3b4353'); oval(g,274,33,6,2,'#536078');
+        oval(g,274,33,2,1,'#f0ad90');
+        rect(291,30,2,5,'#ffe0a1'); rect(287,34,5,1,'#ffe0a1');
+
+        // Piped peacock-blue sofa with tufted cushions and woven throw pillows.
+        oval(g,161,125,48,4,'#365f64');
+        for (const x of [117,199]) rect(x,122,4,5,'#704e50');
+        panel(g,112,94,96,30,'#325964','#427780','#7fb6a3');
+        for (const x of [119,147,175]) {
+          panel(g,x,95,27,15,'#507c7d','#69a49a','#a1c5a9');
+          for (const dx of [8,19]) { rect(x+dx,102,2,1,'#528888'); rect(x+dx+1,103,1,1,'#99bfa1'); }
+          panel(g,x,110,27,10,'#417078','#79ac9a','#b4d3ae');
+        }
+        for (const x of [112,198]) panel(g,x,104,10,19,'#3b6871','#60958d','#a5c7a4');
+        for (const [x,col,trim] of [[130,'#e99481','#ffe0ad'],[189,'#dcab64','#fff0bf']]) {
+          diamond(g,x,106,8,'#716a6b'); diamond(g,x,105,7,col);
+          diamond(g,x,105,4,trim); diamond(g,x,105,2,col);
+        }
+
+        drawDiningTable(g);
+
+        // Cake on the side table, with the seasonal treat beside it.
+        g.save();
+        g.translate(cakeTable.rect[0] * TILE, cakeTable.rect[1] * TILE);
+        oval(g,32,29,30,3,'#916761');
+        for (const x of [4,55]) rect(x,20,5,10,'#805452');
+        panel(g,0,0,64,24,'#805250','#bb7e5f','#efb777');
+        rect(4,18,56,2,'#a36656');
+        rect(20,1,24,21,'#e8b3a0');
+        for (let x=21;x<44;x+=4) rect(x,22,2,2,'#f8d5ad');
+        oval(g,32,15,13,3,'#867878'); oval(g,32,14,13,3,'#ffdfac');
+        panel(g,21,2,23,13,'#9e6660','#e6ab85','#fff0c4');
+        rect(23,8,19,2,'#cc6d72');
+        oval(g,32,3,11,3,'#fff1cf');
+        for (let x=23;x<=39;x+=4) rect(x,4,2,2+(x%3),'#fff1cf');
+        for (let i=0;i<5;i++) rect(24+i*4,-2+i%2,2,5,spines[i]);
+        for (const x of [10,54]) {
+          oval(g,x,12,5,2,'#efcaa2'); oval(g,x,11,4,1,'#fff1c8');
+        }
+        if (fest === 'cny' || fest === 'midAutumn') {
+          panel(g,4,5,11,8,'#a76154',fest === 'cny' ? '#d17a73' : '#e4a367','#f9ce91');
+          diamond(g,9,8,2,'#fbd69a');
+        }
+        g.restore();
+
+        // Capsule dispenser with glass glints, coin slot and prize chute.
+        oval(g,288,143,15,3,'#a9766c');
+        panel(g,273,125,29,18,'#844e61','#d77578','#fcb193');
+        panel(g,274,108,27,22,'#576c7e','#a4c9c5','#e4ecce');
+        for (const [x,y,c] of [[281,121,spines[3]],[289,119,spines[1]],[295,122,spines[0]],[285,125,spines[2]],[292,125,spines[4]]]) {
+          oval(g,x,y,3,3,c); rect(x-2,y-1,3,1,'#ffdfb2');
+        }
+        rect(277,112,2,6,'#eff4d9'); rect(280,111,3,1,'#eff4d9');
+        panel(g,273,106,29,5,'#975569','#e88c8b','#ffd0a9');
+        rect(277,135,11,5,'#714e61'); rect(278,135,9,1,'#f4ae91');
+        oval(g,295,134,3,3,'#ffe1a6'); rect(293,134,5,1,'#8e6164');
+
+        pottedPlant(g,24,219); pottedPlant(g,296,219);
+        panel(g,139,212,42,13,'#9e695c','#cf986b','#f1bc87');
+        for(let x=144;x<179;x+=5) rect(x,215,1,7,'#b48265');
+        diamond(g,160,219,4,'#f3cb93');
+        rect(0,227,142,13,'#a87868'); rect(178,227,142,13,'#a87868');
+        for (const x of [0,178]) {
+          rect(x,227,142,2,'#ebbb85'); rect(x,230,142,2,'#bf8b6b');
+        }
+        rect(142,227,36,13,'#745856');
+        rect(145,228,30,2,'#e0b18a'); rect(146,233,28,2,'#bd917b');
+        drawRoomFestival(g, fest);
+      }
+
+      function drawRoomFestival(g, fest) {
+        const rect = (x,y,w,h,c) => pixel(g,x,y,w,h,c);
+        if (fest === 'cny' || fest === 'midAutumn') {
+          for (const x of [67,246]) {
+            rect(x,4,1,8,'#89525a');
+            oval(g,x,18,6,7,fest === 'cny' ? '#c8585c' : '#df925d');
+            oval(g,x,18,3,6,'#f7ab68');
+            rect(x-4,11,9,2,'#a76b56'); rect(x-4,24,9,2,'#a76b56');
+            rect(x,26,1,5,'#e6a15d');
+          }
+          if (fest === 'cny') {
+            for (const x of [56,253]) {
+              diamond(g,x,34,5,'#bd545a'); diamond(g,x,34,2,'#f6c779');
+            }
+          }
+        } else if (fest === 'easter') {
+          for (const [x,c] of [[101,'#c490ac'],[218,'#9fbac0']]) {
+            oval(g,x,174,4,6,c); rect(x-3,174,7,2,'#f9dba4');
+          }
+        } else if (fest === 'xmas') {
+          rect(63,48,5,9,'#855d54');
+          for (let tier=0; tier<3; tier++) {
+            for (let y=0;y<12;y++) {
+              const half=Math.floor(y*0.6)+tier*2;
+              rect(65-half,25+tier*8+y,half*2+1,1,tier===1?'#407c70':'#438774');
+            }
+          }
+          for (const [x,y,c] of [[64,36,'#ffd08b'],[60,44,'#e98882'],[68,42,'#bdd6c5'],[71,48,'#ed9a88'],[63,50,'#ffe2a2']])
+            oval(g,x,y,1,1,c);
+          diamond(g,65,24,3,'#ffe4a0');
+          for (const x of [126,188]) {
+            rect(x,23,4,6,'#ba5d68'); rect(x-2,28,6,3,'#d87c7e'); rect(x,22,5,2,'#fff0c7');
+          }
+        }
+      }
+
+      function gardenTree(g, x, y, flowering) {
+        oval(g,x+3,y+2,20,4,'#38695f');
+        pixel(g,x-4,y-26,8,28,'#674f56');
+        pixel(g,x-2,y-22,3,23,'#a77765');
+        for (let i=0;i<9;i++) pixel(g,x-i-2,y-13-i,4,4,'#77565a');
+        for (const [dx,dy,r] of [[-12,-27,13],[10,-28,15],[0,-39,16],[-17,-35,10],[16,-37,10],[-6,-44,12],[7,-43,10]]) {
+          const dark=flowering?'#916480':'#315e66';
+          const mid=flowering?'#c98091':'#468779';
+          const light=flowering?'#efaaa2':'#68a58a';
+          oval(g,x+dx,y+dy,r,r-3,dark);
+          oval(g,x+dx-1,y+dy-3,r-2,r-5,mid);
+          oval(g,x+dx-3,y+dy-5,r-4,3,light);
+          pixel(g,x+dx-3,y+dy-7,4,1,flowering?'#ffccb6':'#93bf8e');
+          pixel(g,x+dx+3,y+dy,4,2,light);
+        }
+      }
+
+      function flowerBed(g, x, y, rand) {
+        panel(g,x,y+4,33,23,'#775d61','#986d61','#deb088');
+        for(let k=3;k<30;k+=6) pixel(g,x+k,y+23,1,3,'#7d605e');
+        panel(g,x+1,y,31,22,'#567069','#457968','#95aa83');
+        const petals=['#ef94af','#ffcc80','#b0a9df','#f2ac90'];
+        for(let row=0;row<2;row++) {
+          for(let col=0;col<4;col++) {
+            const bx=x+5+col*7+rand(2), by=y+4+row*9+rand(3);
+            pixel(g,bx,by+1,1,5,'#90b580');
+            pixel(g,bx-2,by+3,2,1,'#a4c083');
+            bloom(g,bx,by,petals[(row+col+rand(2))%4],'#ffe6aa');
+          }
+        }
+      }
+
+      function drawFrontYard(g, fest) {
+        const rect = (x,y,w,h,c) => pixel(g,x,y,w,h,c);
+        const rand=textureRandom(314);
+        const sky=['#3c476e','#585784','#7e6b93','#a77f9b','#cc969f','#dfaa9f'];
+        sky.forEach((c,i)=>rect(0,i*9,320,10,c));
+        for(let i=0;i<60;i++) rect(rand(320),rand(38),1+rand(2),1,'#ffe3bb');
+        const moon=fest==='midAutumn'?10:6;
+        oval(g,294,17,moon+2,moon+2,'#be93a2');
+        oval(g,294,17,moon,moon,'#ffe5ac');
+        if(fest!=='midAutumn') oval(g,297,14,moon-1,moon-1,'#757097');
+        for(let x=0;x<320;x++) {
+          const h=Math.round(7+5*Math.sin(x*0.085)+3*Math.cos(x*0.17));
+          rect(x,44-h,1,h,'#6d7289');
+        }
+        rect(0,44,320,133,'#589284');
+        for(let y=48;y<176;y+=5) {
+          for(let x=rand(5);x<320;x+=5+rand(7)) {
+            const gy=y+rand(4);
+            rect(x,gy,2+rand(3),1,rand(3)?'#6da18b':'#427f79');
+            if(rand(4)===0) rect(x+1,gy-1,1,2,'#92b28d');
+          }
+        }
+        // Path of alternating flagstones, each with a pale edge and a chipped corner.
+        rect(139,46,42,131,'#477d76');
+        rect(141,46,38,131,'#998a8b');
+        const stones=['#ccac9e','#d8b8a6','#c3a6a2','#d1b2a8'];
+        for(let row=0;row<15;row++) {
+          const widths=row%2?[10,16,8]:[17,17];
+          let x=142;
+          for(const w of widths) {
+            const y=47+row*9;
+            rect(x,y,w,8,stones[rand(4)]); rect(x+1,y,w-2,1,'#e7c8af');
+            rect(x+w-3,y+7,3,1,'#b19592');
+            x+=w+1;
+          }
+        }
+
+        // Clapboard cottage, overlapping slate tiles, warm windows and shutters.
+        rect(51,20,218,31,'#4b716f'); rect(53,17,214,32,'#cfad9b');
+        for(let y=22;y<48;y+=5) {
+          rect(55,y,210,1,'#ae8b8a'); rect(55,y+1,210,1,'#e0c1a6');
+        }
+        rect(53,46,214,4,'#947981');
+        rect(77,1,12,15,'#966d77'); rect(75,0,16,3,'#bc8b83');
+        for(let row=0;row<5;row++) {
+          const y=2+row*4, edge=59-row*3, w=320-2*edge;
+          rect(edge,y,w,5,'#565774');
+          for(let x=edge+1;x<320-edge-4;x+=9) {
+            const width=Math.min(8,320-edge-x);
+            rect(x,y,width,3,['#817994','#79758f','#8a8095'][rand(3)]);
+            rect(x+1,y,width-2,1,'#a294a3');
+          }
+        }
+        rect(44,22,232,3,'#664f66'); rect(46,22,228,1,'#ce9da1');
+        for(const x of [74,217]) {
+          panel(g,x,26,30,18,'#756171','#ffd28e','#ffeeb6');
+          rect(x+3,28,23,5,'#f5ae7a');
+          rect(x+14,28,2,14,'#916b69'); rect(x+2,35,26,1,'#a87c70');
+          for(const sx of [x-7,x+31]) {
+            rect(sx,26,6,18,'#497a7a');
+            for(let y=28;y<43;y+=3) rect(sx+1,y,4,1,'#80a49b');
+          }
+          rect(x-2,43,34,2,'#efd0a4');
+          rect(x,45,30,4,'#a9776b');
+          for(let i=0;i<6;i++) {
+            rect(x+2+i*5,42,3,2,'#709576');
+            rect(x+2+i*5,41,2,1,i%2?'#f5be87':'#de94a5');
+          }
+        }
+        panel(g,142,20,36,31,'#735e69','#b28477','#dfae93');
+        panel(g,146,21,28,28,'#47676b','#5a8d84','#94b6a0');
+        panel(g,150,24,20,12,'#527477','#efb97e','#ffe1a0');
+        rect(159,25,2,9,'#ae8c78'); rect(152,29,15,1,'#b99679');
+        rect(150,39,16,6,'#548078'); rect(169,39,2,2,'#ffe9a3');
+        rect(140,49,40,3,'#d7b49d'); rect(138,52,44,2,'#b89e93');
+        for(const x of [134,186]) {
+          rect(x-3,28,7,10,'#7b626d'); rect(x-2,30,5,6,'#ffdda0');
+          rect(x,31,1,4,'#fff1c4');
+        }
+
+        for(const x of [0,252]) garland(g,x,42,68,true);
+        gardenTree(g,47,110,false);
+        flowerBed(g,47,130,rand); flowerBed(g,224,130,rand);
+        // Border plantings frame the lawn while leaving the walking area clear.
+        for(const edge of [3,314]) {
+          for(let y=59;y<170;y+=9) {
+            oval(g,edge,y,7,6,'#427e73'); oval(g,edge-2,y-2,4,3,'#6ea186');
+            if(rand(3)===0) bloom(g,edge,y-4,'#d49cad','#f9d697');
+          }
+        }
+        if(fest==='cny') {
+          gardenTree(g,277,108,true);
+          for(const x of [124,196]) {
+            pottedPlant(g,x,57);
+            for(const [dx,dy] of [[-4,-17],[3,-14],[0,-21]]) oval(g,x+dx,57+dy,2,2,'#ef9c62');
+          }
+        }
+        if(fest==='xmas') {
+          oval(g,160,31,5,5,'#3c7367'); oval(g,160,31,2,2,'#efbe88');
+          rect(157,26,6,2,'#d87b7c');
+          oval(g,100,128,9,3,'#447f79');
+          oval(g,100,122,7,7,'#d0dede'); oval(g,99,113,5,5,'#e9eadb');
+          rect(94,107,11,2,'#475a6b'); rect(96,103,7,5,'#566779');
+          rect(95,117,10,2,'#d87f81'); rect(102,118,2,4,'#d87f81');
+          rect(97,112,1,1,'#495668'); rect(101,112,1,1,'#495668');
+          rect(99,114,4,1,'#edaa73');
+        }
+
+        // Arched enamel postbox, brass flag and envelope slot.
+        oval(g,221,110,10,3,'#477c73');
+        rect(217,92,6,19,'#705b62'); rect(218,95,2,15,'#af8772');
+        panel(g,207,79,27,19,'#805564','#c86c70','#f4a68a');
+        panel(g,207,80,14,17,'#875969','#dc8180','#ffb599');
+        rect(210,85,8,2,'#754f60'); rect(211,87,7,1,'#e8a18d');
+        rect(225,77,2,14,'#eec38a'); rect(226,77,7,4,'#f6bd79');
+        rect(208,96,24,2,'#8f6069');
+
+        // Garden wall, wrought-iron gate and cobbled street.
+        rect(0,177,320,63,'#777a8c'); rect(0,188,320,52,'#4c546c');
+        for(let i=0;i<400;i++) rect(rand(320),189+rand(51),1+rand(4),1,'#596078');
+        for(let x=0;x<320;x+=33) {
+          rect(x+7,213,17,2,'#d7b891'); rect(x+7,215,17,1,'#aa9487');
+          rect(x,185,1,3,'#5c6279');
+        }
+        for(const start of [0,192]) {
+          rect(start,172,128,15,'#8b717b');
+          for(let row=0;row<3;row++) {
+            for(let x=start-(row%2)*6;x<start+128;x+=13) {
+              const left=Math.max(x,start), right=Math.min(x+12,start+128);
+              rect(left,173+row*4,right-left,3,['#b38988','#be928c','#aa8290'][rand(3)]);
+            }
+          }
+          rect(start,170,128,3,'#d0b2a2');
+          for(let x=start;x<start+128;x+=16) rect(x,170,1,3,'#a68b91');
+        }
+        for(let x=132;x<192;x+=7) {
+          rect(x,172,2,14,'#445b68'); diamond(g,x,172,2,'#bca58b');
+        }
+        for(const y of [177,184]) rect(128,y,64,2,'#586771');
+        for(const x of [127,190]) {
+          rect(x,168,4,19,'#525e6a'); oval(g,x+1,167,3,3,'#e4bc89');
+        }
+        panel(g,134,160,52,14,'#525869','#626779','#dbc399');
+        g.fillStyle='#ffedc0'; g.textAlign='center'; g.font='bold 9px sans-serif';
+        g.fillText('敬請期待',160,170);
+      }
+
+      const scenery = document.createElement('canvas');
+      scenery.width = COLS * TILE;
+      scenery.height = ROWS * TILE;
+      let sceneryKey = '';
+
+      function drawScenery(fest, time) {
+        const key = scene + '/' + fest;
+        if (key !== sceneryKey) {
+          const g = scenery.getContext('2d');
+          if (scene === 'living') drawLivingRoom(g, fest);
+          else drawFrontYard(g, fest);
+          sceneryKey = key;
+        }
+        ctx.drawImage(scenery, 0, 0);
+        if (scene === 'living') {
+          for (let i=0;i<5;i++) {
+            if (modalCandles[i]) continue;
+            const x = cakeTable.rect[0] * TILE + 24 + i * 4;
+            const y = cakeTable.rect[1] * TILE - 3 + i % 2;
+            const tip=Math.sin(time/126+i)>0 ? 1 : 0;
+            pixel(ctx,x,y-2-tip,1,3+tip,'#e78552');
+            pixel(ctx,x,y-1,2,2,'#fff2b1');
+          }
         } else {
-          ctx.fillRect(px - 4, py - 1 + bob, 3, 6);
-          ctx.fillRect(px + 1, py - 1 - bob, 3, 6);
+          const y=66+Math.round(2*Math.sin(time/260));
+          panel(ctx,211,y,16,10,'#976474','#ffe0ad','#fff5d5');
+          for(let i=0;i<6;i++) {
+            pixel(ctx,213+i,y+2+Math.floor(i/2),1,1,'#bd857c');
+            pixel(ctx,224-i,y+2+Math.floor(i/2),1,1,'#bd857c');
+          }
+          pixel(ctx,218,y+5,3,2,'#c97179');
+          if (fest==='easter' || fest==='midAutumn') {
+            const hop=fest==='easter' ? Math.round(4*Math.abs(Math.sin(time/240))) : 0;
+            const by=126-hop;
+            oval(ctx,100,128,8,2,'#497f73');
+            oval(ctx,99,by-2,6,4,'#e8dfd0'); oval(ctx,104,by-5,4,4,'#fff1d9');
+            for (const x of [101,105]) {
+              pixel(ctx,x,by-13,2,6,'#fff1d9'); pixel(ctx,x,by-12,1,3,'#eabbb5');
+            }
+            pixel(ctx,105,by-6,1,1,'#58596a'); oval(ctx,93,by-4,2,2,'#fff3dc');
+          }
         }
+      }
 
-        // Hoodie Body (Navy & Gold)
-        ctx.fillStyle = "#1d4ed8";
-        ctx.fillRect(px - 6, py - 10 + bob, 12, 10);
-        ctx.fillStyle = "#f3d57a";
-        ctx.fillRect(px - 2, py - 8 + bob, 4, 4);
+      // Transparent pixel maps keep the hairline and face distinct in each view.
+      const spritePalette = {
+        '.': null, k: '#392f43', h: '#523842', b: '#74494a', t: '#936357',
+        s: '#ffd6b7', a: '#efb293', d: '#c78674', e: '#463846',
+        w: '#fff2dc', c: '#d5bda7', r: '#a8495b', v: '#723d52',
+        l: '#d2767c', j: '#455772', u: '#627b95', f: '#93a5ae'
+      };
 
-        // Head
-        ctx.fillStyle = "#fde68a";
-        ctx.fillRect(px - 5, py - 19 + bob, 10, 9);
+      function makeSprite(rows) {
+        const stamp = document.createElement('canvas');
+        stamp.width = Math.max(...rows.map(row => row.length));
+        stamp.height = rows.length;
+        const g = stamp.getContext('2d');
+        rows.forEach((row, y) => {
+          for (let x = 0; x < row.length; x++) {
+            const color = spritePalette[row[x]];
+            if (color) pixel(g, x, y, 1, 1, color);
+          }
+        });
+        return stamp;
+      }
 
-        // Hair
-        ctx.fillStyle = "#111827";
-        ctx.fillRect(px - 6, py - 21 + bob, 12, 4);
+      const heads = {
+        down: makeSprite([
+          '......kk.........',
+          '....kkhhkkkk.....',
+          '...khbbbthhhkk...',
+          '..khbbttbbbhhhk..',
+          '..khbbbbbbhhhbk..',
+          '.khbhhhbhhaashhk.',
+          '..khhassssssshhk.',
+          '..khasssssssshhk.',
+          '.kasasbbssbbsaak.',
+          '.kadssessssessdk.',
+          '..kdssessssessk..',
+          '...kdassssasak...',
+          '....kassssssak...',
+          '.....kaassadk....',
+          '......kaddk......'
+        ]),
+        right: makeSprite([
+          '......kk.........',
+          '....kkhbkkkk.....',
+          '...khbbttbbhkk...',
+          '..khbbtbbbbhhhk..',
+          '..khbbbbhhbhhhhk.',
+          '.khhbhhhhhaaahk..',
+          '..khhhhhasssssk..',
+          '..khhhhaasssssk..',
+          '..khhassassbbsk..',
+          '..khhadsssssesk..',
+          '...khadassssessk.',
+          '....khassssssak..',
+          '.....kasssssask..',
+          '......kaassadk...',
+          '.......kaddk.....'
+        ]),
+        up: makeSprite([
+          '......kk.........',
+          '....kkhhkkkk.....',
+          '...khbbbttbhkk...',
+          '..khbbttbbbbhhk..',
+          '..khbbbbbbhbhhk..',
+          '.khbhbhbbhhhhhhk.',
+          '..khhhbbbhhhbhhk.',
+          '..khhbbhhhbhhhhk.',
+          '.kahhhbhhhhhhhak.',
+          '.kadhhhhhhhhhdak.',
+          '..kkhhbhhhhhhhk..',
+          '...khhhhhbhhhk...',
+          '....khhhhhhkk....',
+          '.....khkhhakk....',
+          '......kaddk......'
+        ])
+      };
 
-        // Eyes
-        ctx.fillStyle = "#111827";
-        if (player.dir !== "up") {
-          const ex = player.dir === "left" ? -1 : (player.dir === "right" ? 1 : 0);
-          ctx.fillRect(px - 3 + ex, py - 15 + bob, 2, 2);
-          ctx.fillRect(px + 1 + ex, py - 15 + bob, 2, 2);
+      const jackets = {
+        down: makeSprite([
+          '....kvvaaskvvk...',
+          '..kkrlwsswwrrkk..',
+          '.kcwrlrwwrwrrwck.',
+          '.kwwrrrwrrrrrwwk.',
+          '.kwwrrrwrrwrrwwk.',
+          '.kwwrrrwrrccrwwk.',
+          '.kwwvrrwrrrrvwwk.',
+          '.kcwvrvwrrvrvwck.',
+          '.krvkvvwrrvvkvrk.',
+          '.kas.krrcrrrk.sak.',
+          '..kk.kcccccck.kk.'
+        ]),
+        right: makeSprite([
+          '.....kvvaaskk....',
+          '....krlrrwcvrk...',
+          '...krwwrrrwrrk...',
+          '...kcwwrrrwrrrk..',
+          '...kwwwrrrwrrrk..',
+          '...kcwwvrrwrrrk..',
+          '...kcwwvrrwrrrk..',
+          '....kcwvrvwrrvk..',
+          '....kvrvrvwrrvk..',
+          '....kaskrrcrrk...',
+          '.....kkkccccck...'
+        ]),
+        up: makeSprite([
+          '....kvvddakvvk...',
+          '..kkrlcccccvrkk..',
+          '.kcwrlrrrrrlrwck.',
+          '.kwwrrlrrrlrrwwk.',
+          '.kwwrrrwwrrrrwwk.',
+          '.kwwrrwrrwrrrwwk.',
+          '.kwwvrrwwrrrvwwk.',
+          '.kcwvrvrrrrrvwck.',
+          '.krvkvvrrrrvkvrk.',
+          '.kas.krrrrrrk.sak.',
+          '..kk.kcccccck.kk.'
+        ])
+      };
+
+      function drawPlayer(time) {
+        const x = Math.round(player.x), y = Math.round(player.y);
+        const seated = player.sitting;
+        const moving = !seated && player.path.length > 0;
+        const step = moving ? Math.floor(time / 130) % 4 : 0;
+        const view = seated ? 'down' : player.dir === 'left' ? 'right' : player.dir;
+        const jacketY = seated ? -11 : -15 - step % 2;
+        oval(ctx, x, y + 5, 7, 2, 'rgba(51,42,58,0.32)');
+        ctx.save();
+        ctx.translate(x, y);
+        if (player.dir === 'left' && !seated) ctx.scale(-1, 1);
+        for (const [side, phase] of [[-1, 1], [1, 3]]) {
+          const dx = view === 'right' ? (side < 0 ? -3 : 0) : (side < 0 ? -5 : 1);
+          const stride = moving ? (phase === step ? 2 : (phase + 2) % 4 === step ? -2 : 0) : 0;
+          const shoeX = dx + (view === 'right' ? stride : 0);
+          const shoeY = seated ? 3 : 4 + (view === 'right' ? -Math.abs(stride) : stride);
+          pixel(ctx, dx, -6, 5, shoeY + 7, spritePalette.k);
+          pixel(ctx, dx + 1, -5, 3, shoeY + 5, spritePalette.j);
+          pixel(ctx, dx + 1, seated ? 0 : -3, 2, seated ? 2 : 4, spritePalette.u);
+          pixel(ctx, shoeX, shoeY, 5, 3, spritePalette.k);
+          pixel(ctx, shoeX, shoeY, 5, 2, spritePalette.w);
         }
+        ctx.drawImage(jackets[view], -8, jacketY);
+        ctx.drawImage(heads[view], -8, jacketY - 14);
+        ctx.restore();
       }
 
       function drawParticles(fest) {
@@ -4001,62 +3995,27 @@
         }
       }
 
-      function drawDebugOverlay() {
-        if (!debugEnabled) return;
-        const grid = getGrid();
-        for (let y = 0; y < ROWS; y++) {
-          for (let x = 0; x < COLS; x++) {
-            if (grid[y][x] === 1) {
-              ctx.fillStyle = "rgba(239, 68, 68, 0.28)";
-              ctx.fillRect(x * TILE, y * TILE, TILE, TILE);
-            }
-          }
-        }
-        for (const obj of getObjects()) {
-          const [ix, iy] = obj.interact;
-          ctx.fillStyle = "rgba(34, 197, 94, 0.38)";
-          ctx.fillRect(ix * TILE, iy * TILE, TILE, TILE);
-        }
-        for (const [px, py] of player.path) {
-          ctx.fillStyle = "rgba(250, 204, 21, 0.55)";
-          ctx.fillRect(px * TILE + 4, py * TILE + 4, 8, 8);
-        }
-      }
-
       function gameLoop(ts) {
         if (!isOpen) return;
         if (!lastLoopTs) lastLoopTs = ts;
         const dt = Math.min(50, ts - lastLoopTs);
-        if (dt > 0) fps = Math.round(1000 / dt);
         lastLoopTs = ts;
 
-        updateSimulation(dt);
-
-        const fest = detectActiveFestival();
-        ctx.clearRect(0, 0, 320, 240);
-        if (scene === "living") drawLivingRoom(fest);
-        else drawFrontYard(fest);
-
-        drawPlayer();
-        drawParticles(fest);
-        drawDebugOverlay();
-
-        if (debugEnabled) {
-          const st = document.getElementById("debugStats");
-          const tl = document.getElementById("debugTile");
-          const fs = document.getElementById("debugFest");
-          const er = document.getElementById("debugErrors");
-          if (st) st.textContent = `FPS: ${fps} | Scene: ${scene}`;
-          if (tl) tl.textContent = `Tile: (${player.tx}, ${player.ty}) | Path: ${player.path.length}`;
-          if (fs) fs.textContent = `Fest: ${FESTIVAL_LABELS[festivalMode]} -> ${fest}`;
-          if (er) er.textContent = liveErrors.length === 0 ? "✅ 0 Errors" : `⚠️ ${liveErrors[0]}`;
+        if (Date.now() >= nextFestivalCheck) {
+          const now = new Date();
+          activeFestival = detectActiveFestival(now);
+          nextFestivalCheck = now.setHours(24, 0, 0, 0);
         }
-
+        updateSimulation(dt, activeFestival);
+        drawScenery(activeFestival, ts);
+        drawPlayer(ts);
+        drawParticles(activeFestival);
         requestAnimationFrame(gameLoop);
       }
 
       /* ---------------- MODAL CONTROLLERS ---------------- */
       function openModal(id) {
+        stopPadMovement();
         const el = document.getElementById(id);
         if (el) el.classList.add("is-open");
       }
@@ -4074,101 +4033,35 @@
 
       // 1. Polaroid Corkboard Modal
       function renderPolaroid() {
-        const list = HomeApp.EXTRA_POLAROID_PHOTOS;
-        const item = list[polaroidIdx % list.length];
-        const wrap = document.getElementById("polaroidCardWrap");
-        const front = document.getElementById("polPhotoFront");
-        const title = document.getElementById("polFrontTitle");
-        const date = document.getElementById("polFrontDate");
-        const bDate = document.getElementById("polBackDate");
-        const bNote = document.getElementById("polBackNote");
-        const wave = document.getElementById("polWaveform");
+        const item = memoryPhotos[polaroidIdx];
+        const photo = document.getElementById("polPhoto");
+        const caption = document.getElementById("polCaption");
+        const counter = document.getElementById("polCounter");
 
-        if (wrap) wrap.classList.toggle("is-flipped", polaroidFlipped);
-        if (front) {
-          front.innerHTML = "";
+        if (photo) {
           const img = document.createElement("img");
-          img.src = item.src;
-          img.alt = item.title;
+          img.alt = item.caption;
           img.onerror = () => {
-            front.innerHTML = HomeApp.createFallbackArtHTML(item.theme, item.title);
+            if (photo.firstChild === img) {
+              photo.innerHTML = HomeApp.createFallbackArtHTML(item.theme, item.badge);
+            }
           };
-          front.appendChild(img);
+          photo.replaceChildren(img);
+          img.src = item.src;
         }
-        if (title) title.textContent = item.title;
-        if (date) date.textContent = item.date;
-        if (bDate) bDate.textContent = item.date;
-        if (bNote) bNote.textContent = item.note;
-        if (wave) {
-          wave.innerHTML = Array.from({ length: 18 }, (_, i) => {
-            const h = 25 + ((i * 19 + polaroidIdx * 13) % 70);
-            return `<span style="--h:${h}%"></span>`;
-          }).join("");
-        }
+        if (caption) caption.textContent = item.caption;
+        if (counter) counter.textContent = item.counter;
+      }
+
+      function stepPolaroid(direction) {
+        const total = memoryPhotos.length;
+        polaroidIdx = (polaroidIdx + direction + total) % total;
+        renderPolaroid();
       }
 
       function openPolaroidModal() {
-        polaroidFlipped = false;
         renderPolaroid();
         openModal("modalPolaroid");
-      }
-
-      // 2. Friendship Wrapped Modal
-      const WRAPPED_SLIDES = [
-        {
-          bg: "linear-gradient(135deg, #1e3a8a, #7c3aed)",
-          html: `<div style="font-size:0.75rem;letter-spacing:0.15em;opacity:0.85;">FRIENDSHIP WRAPPED '26</div>
-                 <h3 style="font-size:1.45rem;margin:10px 0;">Bailey × Will<br/>年度友情回顧</h3>
-                 <p style="font-size:0.84rem;line-height:1.6;">由初識車上瞓覺偷拍，到無數次陸運會同深夜吹水，一齊睇下我哋嘅友情數據！</p>`
-        },
-        {
-          bg: "linear-gradient(135deg, #0f766e, #0284c7)",
-          html: `<div style="font-size:0.75rem;letter-spacing:0.15em;opacity:0.85;">FRIENDSHIP STATS</div>
-                 <h3 style="font-size:1.25rem;margin:8px 0 12px;">默契指數爆表</h3>
-                 <div class="wrapped-stat-row"><div class="wrapped-stat-label"><span>笑到肚痛次數</span><span>99%</span></div><div class="wrapped-stat-track"><div class="wrapped-stat-fill" style="width:99%"></div></div></div>
-                 <div class="wrapped-stat-row"><div class="wrapped-stat-label"><span>低谷陪伴支援度</span><span>100%</span></div><div class="wrapped-stat-track"><div class="wrapped-stat-fill" style="width:100%"></div></div></div>
-                 <div class="wrapped-stat-row"><div class="wrapped-stat-label"><span>黑歷史珍藏庫</span><span>96%</span></div><div class="wrapped-stat-track"><div class="wrapped-stat-fill" style="width:96%"></div></div></div>`
-        },
-        {
-          bg: "linear-gradient(135deg, #b45309, #dc2626)",
-          html: `<div style="font-size:0.75rem;letter-spacing:0.15em;opacity:0.85;">TOP INSIDE JOKE</div>
-                 <h3 style="font-size:1.35rem;margin:10px 0;">「掛住聽人哋語音<br/>唔聽我講嘢 TAT」</h3>
-                 <p style="font-size:0.84rem;line-height:1.6;">安埔里街頭經典一幕，榮登年度最佳表情包冠軍！</p>`
-        },
-        {
-          bg: "linear-gradient(135deg, #4338ca, #db2777)",
-          html: `<div style="font-size:0.75rem;letter-spacing:0.15em;opacity:0.85;">SUPERPOWER BADGE</div>
-                 <div style="font-size:2.4rem;margin:8px 0;">⚡👑</div>
-                 <h3 style="font-size:1.35rem;margin:6px 0;">全場最強 Aura 擔當</h3>
-                 <p style="font-size:0.84rem;line-height:1.6;">無論着住黃色 CPU 運動衫定日常出街，永遠自帶主角光環！</p>`
-        },
-        {
-          bg: "linear-gradient(135deg, #111c3a, #a67c1e)",
-          html: `<div style="font-size:0.75rem;letter-spacing:0.15em;opacity:0.85;">BIRTHDAY NOTE</div>
-                 <h3 style="font-size:1.35rem;margin:10px 0;">Happy Birthday, Bailey!</h3>
-                 <p style="font-size:0.84rem;line-height:1.6;">多謝你一直做咁真誠又搞笑嘅朋友，新一年繼續一齊創造更多回憶！ — Will</p>`
-        }
-      ];
-
-      function renderWrapped() {
-        const card = document.getElementById("wrappedCard");
-        const bars = document.getElementById("wrappedBars");
-        const content = document.getElementById("wrappedSlideContent");
-        const counter = document.getElementById("wrappedCounter");
-        const s = WRAPPED_SLIDES[wrappedIdx];
-
-        if (card) card.style.background = s.bg;
-        if (bars) {
-          bars.innerHTML = WRAPPED_SLIDES.map((_, i) => `<div class="wrapped-bar ${i <= wrappedIdx ? "is-done" : ""}"></div>`).join("");
-        }
-        if (content) content.innerHTML = s.html;
-        if (counter) counter.textContent = `${wrappedIdx + 1} / ${WRAPPED_SLIDES.length}`;
-      }
-
-      function openWrappedModal() {
-        wrappedIdx = 0;
-        renderWrapped();
-        openModal("modalWrapped");
       }
 
       // 3. Turntable Modal
@@ -4282,47 +4175,6 @@
         openModal("modalTableCake");
       }
 
-      // 5. Gacha Machine Modal
-      function updateGachaUI(item = null) {
-        const pill = document.getElementById("gachaCountPill");
-        const box = document.getElementById("gachaResultCard");
-        if (pill) pill.textContent = `Collected ${collectedGacha.length} / 12`;
-        if (item && box) {
-          box.innerHTML = `
-            <span style="display:inline-block;padding:2px 9px;border-radius:999px;background:${item.color};color:#fff;font-size:0.68rem;font-weight:800;">${item.cat}</span>
-            <div style="font-size:1rem;font-weight:800;color:#2D2A32;margin:6px 0 4px;">#${item.id} ${item.title}</div>
-            <div style="font-size:0.8rem;color:#4B5563;line-height:1.45;">${item.desc}</div>
-          `;
-        }
-      }
-
-      function spinGacha() {
-        SoundEngine.ensureContext();
-        SoundEngine.play8BitBoot();
-        const art = document.getElementById("gachaMachineArt");
-        if (art) {
-          art.classList.remove("is-shaking");
-          void art.offsetWidth;
-          art.classList.add("is-shaking");
-        }
-        setTimeout(() => {
-          const uncollected = GACHA_POOL.filter(g => !collectedGacha.includes(g.id));
-          const pool = uncollected.length ? uncollected : GACHA_POOL;
-          const picked = pool[Math.floor(Math.random() * pool.length)];
-          if (!collectedGacha.includes(picked.id)) {
-            collectedGacha.push(picked.id);
-            SafeStorage.setJSON("nfc_gacha_collected_v1", collectedGacha);
-          }
-          updateGachaUI(picked);
-          FX.burstConfetti(55, 0.45);
-        }, 420);
-      }
-
-      function openGachaModal() {
-        updateGachaUI(null);
-        openModal("modalGacha");
-      }
-
       // 6. Mailbox Envelope Modal
       function openMailboxModal() {
         const box = document.getElementById("mailboxEnvelope");
@@ -4334,38 +4186,54 @@
         openModal("modalMailbox");
       }
 
-      // 7. Customizer Modal
-      function openCustomizerModal() {
-        const cfg = HomeApp.getConfig();
-        document.getElementById("custTo").value = cfg.to;
-        document.getElementById("custFrom").value = cfg.from;
-        document.getElementById("custVoucher").value = cfg.voucher;
-        document.getElementById("custMsg").value = cfg.paragraphs.join(" | ");
-        document.getElementById("custStatusMsg").textContent = "";
-        openModal("modalCustomizer");
+      const gameOverlay = document.getElementById("pixelGameOverlay");
+      const fullscreenButton = document.getElementById("gameFullscreenBtn");
+      let viewportExpanded = false;
+      let fullscreenPending = false;
+
+      function inNativeFullscreen() {
+        return (document.fullscreenElement || document.webkitFullscreenElement) === gameOverlay;
       }
 
-      function copyTextSafely(text) {
+      function syncFullscreen() {
+        const active = inNativeFullscreen() || viewportExpanded;
+        const label = active ? "退出全螢幕" : "全螢幕";
+        gameOverlay.classList.toggle("expanded", active);
+        fullscreenButton.setAttribute("aria-pressed", String(active));
+        fullscreenButton.title = label;
+        fullscreenButton.querySelector(".screen-label").textContent = label;
+        fullscreenButton.querySelector(".screen-icon").textContent = active ? "↙" : "⛶";
+      }
+
+      async function leaveFullscreen() {
+        viewportExpanded = false;
+        if (inNativeFullscreen()) {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          try { await exit.call(document); } finally { syncFullscreen(); }
+        } else {
+          syncFullscreen();
+        }
+      }
+
+      async function toggleFullscreen() {
+        if (fullscreenPending) return;
+        fullscreenPending = true;
         try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).catch(() => fallbackExecCopy(text));
-            return;
+          if (inNativeFullscreen() || viewportExpanded) {
+            await leaveFullscreen();
+          } else {
+            const enter = gameOverlay.requestFullscreen || gameOverlay.webkitRequestFullscreen;
+            if (enter) await enter.call(gameOverlay);
+            else viewportExpanded = true;
           }
-        } catch (e) {}
-        fallbackExecCopy(text);
-      }
-
-      function fallbackExecCopy(text) {
-        try {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-        } catch (e) {}
+        } catch {
+          // Embedded previews and some mobile browsers only allow viewport expansion.
+          viewportExpanded = isOpen && !inNativeFullscreen();
+        } finally {
+          fullscreenPending = false;
+          if (!isOpen) await leaveFullscreen();
+          syncFullscreen();
+        }
       }
 
       function bindGameEvents() {
@@ -4374,12 +4242,35 @@
           ctx = canvas.getContext("2d");
           canvas.addEventListener("pointerdown", (e) => {
             e.preventDefault();
+            stopPadMovement();
             handleCanvasTap(e.clientX, e.clientY);
           });
         }
 
+        for (const button of gameOverlay.querySelectorAll("[data-step]")) {
+          const direction = padDirections[button.dataset.step];
+          button.addEventListener("pointerdown", (event) => {
+            if (!event.isPrimary || event.button !== 0) return;
+            event.preventDefault();
+            button.setPointerCapture(event.pointerId);
+            heldDirection = direction;
+            movePlayerStep(...direction, true);
+          });
+          button.addEventListener("lostpointercapture", stopPadMovement);
+          button.addEventListener("click", (event) => {
+            if (event.detail === 0) movePlayerStep(...direction, true);
+          });
+        }
+        window.addEventListener("blur", stopPadMovement);
+        window.matchMedia("(orientation: portrait)").addEventListener("change", stopPadMovement);
+
         window.addEventListener("keydown", (e) => {
           if (!isOpen) return;
+          if (e.key === "Escape" && viewportExpanded) {
+            void leaveFullscreen();
+            return;
+          }
+          if (gameOverlay.querySelector(".game-modal-backdrop.is-open")) return;
           if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") movePlayerStep(0, -1);
           else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") movePlayerStep(0, 1);
           else if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") movePlayerStep(-1, 0);
@@ -4387,6 +4278,9 @@
         });
 
         document.getElementById("gameExitBtn").addEventListener("click", closeGame);
+        fullscreenButton.addEventListener("click", toggleFullscreen);
+        document.addEventListener("fullscreenchange", syncFullscreen);
+        document.addEventListener("webkitfullscreenchange", syncFullscreen);
         document.getElementById("standUpBtn").addEventListener("click", standUpFromSofa);
         document.getElementById("dlgCloseBtn").addEventListener("click", closeDialogue);
 
@@ -4395,58 +4289,14 @@
           e.currentTarget.textContent = muted ? "🔇" : "🔊";
         });
 
-        document.getElementById("gameFestivalBtn").addEventListener("click", () => {
-          const nextIdx = (FESTIVAL_MODES.indexOf(festivalMode) + 1) % FESTIVAL_MODES.length;
-          festivalMode = FESTIVAL_MODES[nextIdx];
-          const active = detectActiveFestival();
-          const toast = document.getElementById("festivalToast");
-          if (toast) {
-            toast.textContent = `🗓️ 香港節日換裝：${FESTIVAL_LABELS[festivalMode]} (${FESTIVAL_LABELS[active]})`;
-            toast.classList.add("is-shown");
-            clearTimeout(toast._t);
-            toast._t = setTimeout(() => toast.classList.remove("is-shown"), 2200);
-          }
-        });
-
-        document.getElementById("gameCustomizeBtn").addEventListener("click", openCustomizerModal);
-
-        document.getElementById("gameDebugBtn").addEventListener("click", () => {
-          debugEnabled = !debugEnabled;
-          const hud = document.getElementById("debugHud");
-          if (hud) hud.classList.toggle("is-open", debugEnabled);
-        });
-
-        document.getElementById("debugResetPosBtn").addEventListener("click", () => {
-          player.sitting = false;
-          player.path = [];
-          player.tx = 10;
-          player.ty = 8;
-          player.x = 10 * TILE + 8;
-          player.y = 8 * TILE + 8;
-        });
-
         // Close buttons for all modals
         document.querySelectorAll("[data-close-modal]").forEach(btn => {
           btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
         });
 
-        // Polaroid modal buttons & swipe
-        document.getElementById("polaroidCardWrap").addEventListener("click", () => {
-          polaroidFlipped = !polaroidFlipped;
-          renderPolaroid();
-        });
-        document.getElementById("polFlipBtn").addEventListener("click", () => {
-          polaroidFlipped = !polaroidFlipped;
-          renderPolaroid();
-        });
+        // Polaroid navigation
         document.getElementById("polNextBtn").addEventListener("click", () => {
-          polaroidIdx = (polaroidIdx + 1) % HomeApp.EXTRA_POLAROID_PHOTOS.length;
-          polaroidFlipped = false;
-          renderPolaroid();
-        });
-        document.getElementById("polVoiceBtn").addEventListener("click", (e) => {
-          e.stopPropagation();
-          SoundEngine.playVoiceNoteSnippet(polaroidIdx);
+          stepPolaroid(1);
         });
 
         let touchStartX = 0;
@@ -4457,22 +4307,8 @@
         swipeArea.addEventListener("touchend", (e) => {
           const dx = e.changedTouches[0].clientX - touchStartX;
           if (Math.abs(dx) > 40) {
-            polaroidIdx = (polaroidIdx + (dx < 0 ? 1 : -1) + HomeApp.EXTRA_POLAROID_PHOTOS.length) % HomeApp.EXTRA_POLAROID_PHOTOS.length;
-            polaroidFlipped = false;
-            renderPolaroid();
+            stepPolaroid(dx < 0 ? 1 : -1);
           }
-        });
-
-        // Wrapped modal tap zones (left 1/3 prev, right 2/3 next)
-        document.getElementById("wrappedCard").addEventListener("click", (e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          const ratio = (e.clientX - rect.left) / rect.width;
-          if (ratio < 0.33) {
-            wrappedIdx = Math.max(0, wrappedIdx - 1);
-          } else {
-            wrappedIdx = (wrappedIdx + 1) % WRAPPED_SLIDES.length;
-          }
-          renderWrapped();
         });
 
         // Turntable modal buttons
@@ -4540,9 +4376,6 @@
           }
         });
 
-        // Gacha button
-        document.getElementById("spinGachaBtn").addEventListener("click", spinGacha);
-
         // Mailbox seal button
         document.getElementById("openEnvelopeSealBtn").addEventListener("click", () => {
           const box = document.getElementById("mailboxEnvelope");
@@ -4555,46 +4388,6 @@
           SoundEngine.playWelcomeChime();
         });
 
-        // Customizer Save & Copy NFC Link
-        document.getElementById("custSaveBtn").addEventListener("click", () => {
-          const to = document.getElementById("custTo").value.trim() || "Bailey";
-          const from = document.getElementById("custFrom").value.trim() || "Will";
-          const voucher = document.getElementById("custVoucher").value.trim() || "Birthday VIP Voucher";
-          const msgRaw = document.getElementById("custMsg").value.trim();
-          const paragraphs = msgRaw ? msgRaw.split("|").map(s => s.trim()).filter(Boolean) : HomeApp.getConfig().paragraphs;
-          HomeApp.updateConfig({ to, from, voucher, paragraphs });
-          document.getElementById("custStatusMsg").textContent = "✅ 已儲存並同步更新主頁與遊戲內容！";
-        });
-
-        document.getElementById("custCopyLinkBtn").addEventListener("click", () => {
-          const to = document.getElementById("custTo").value.trim() || "Bailey";
-          const from = document.getElementById("custFrom").value.trim() || "Will";
-          const voucher = document.getElementById("custVoucher").value.trim() || "Birthday VIP Voucher";
-          const msg = document.getElementById("custMsg").value.trim();
-          HomeApp.updateConfig({
-            to,
-            from,
-            voucher,
-            paragraphs: msg ? msg.split("|").map(s => s.trim()).filter(Boolean) : HomeApp.getConfig().paragraphs
-          });
-          let shareUrl = "";
-          try {
-            const url = new URL(window.location.href.split("?")[0]);
-            url.searchParams.set("to", to);
-            url.searchParams.set("from", from);
-            url.searchParams.set("msg", msg);
-            url.searchParams.set("voucher", voucher);
-            shareUrl = url.toString();
-          } catch (e) {
-            shareUrl = `?to=${encodeURIComponent(to)}&from=${encodeURIComponent(from)}&msg=${encodeURIComponent(msg)}&voucher=${encodeURIComponent(voucher)}`;
-          }
-          copyTextSafely(shareUrl);
-          document.getElementById("custStatusMsg").textContent = "🔗 已複製專屬 NFC 網址到剪貼簿！";
-        });
-
-        window.addEventListener("error", (ev) => {
-          liveErrors.push(ev.message || "Runtime error");
-        });
       }
 
       function openGame() {
@@ -4613,13 +4406,21 @@
         const overlay = document.getElementById("pixelGameOverlay");
         if (!overlay) return;
         isOpen = false;
+        stopPadMovement();
+        player.pendingAction = null;
+        void leaveFullscreen().catch(syncFullscreen);
         SoundEngine.stopBGM();
         document.body.classList.remove("game-open");
         overlay.classList.remove("is-open");
         overlay.setAttribute("aria-hidden", "true");
       }
 
-      function init() {
+      function init(game, photos) {
+        memoryPhotos = photos;
+        dialogues = game.dialogues;
+        dseNoteUrl = game.dseNoteUrl;
+        document.getElementById("wrappedNotice").textContent = game.comingSoon;
+        document.getElementById("gachaNotice").textContent = game.comingSoon;
         bindGameEvents();
       }
 
@@ -4629,10 +4430,28 @@
     /* =========================================================================
        BOOT SEQUENCE
        ========================================================================= */
-    document.addEventListener("DOMContentLoaded", () => {
-      FX.initCanvases();
-      HomeApp.init();
-      PixelGame.init();
+    document.addEventListener("DOMContentLoaded", async () => {
+      const status = document.getElementById("cardLoadStatus");
+      try {
+        const response = await fetch("./birthday-card.json");
+        if (!response.ok) throw new Error(`Birthday card data returned HTTP ${response.status}`);
+        const card = await response.json();
+        if (!Array.isArray(card.photos) || !card.photos.length) {
+          throw new Error("Birthday card data contains no photos");
+        }
+
+        document.getElementById("cardApp").hidden = false;
+        FX.initCanvases();
+        const photos = HomeApp.init(card);
+        PixelGame.init(card.game, photos);
+        status.hidden = true;
+      } catch (error) {
+        document.getElementById("cardApp").hidden = true;
+        status.textContent = window.location.protocol === "file:"
+          ? "請透過網站網址開啟生日卡。"
+          : "暫時未能載入生日卡，請重新整理頁面。";
+        console.error(error);
+      }
     });
   </script>
 </body>
